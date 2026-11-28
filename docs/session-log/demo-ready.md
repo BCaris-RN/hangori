@@ -47,4 +47,4 @@ Branch: `slice/demo-ready` (from `slice/meal-rules`). Spec: `.kiro/specs/demo-re
 - Untracked and not included in this branch: `.kiro/specs/meal-rules/` and `docs/session-log/meal-rules-tests.md`. Both were drafted before the acceptance tests were reviewed. The spec says `evaluateMealClaim` and a floored-millisecond fingerprint, while the tests (the source of truth) use `evaluateMeal` and a minute index. The session log's test table uses its own numbering and counts, which do not match the real files (the suites hold 58 tests in total). Both need a rewrite before they are committed.
 - Camera capture and on-device reading are not wired (the spike passed, 17 of 20).
 - App icons are still plain placeholder squares.
-- `fixtures/deals.json` has
+- `fixtures/deals.json` has `expiresAtMs` values that do not match the dates in the terms text.
