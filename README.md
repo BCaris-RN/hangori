@@ -144,8 +144,6 @@ e2e/                  Playwright: smoke tests, the demo walk, the screenshot gen
 
 ## Known limits
 
-- `npm run verify` runs unit and property tests but not the acceptance suite, because that suite was red while it waited for the code. It is green now, so the `test` script in `package.json` can drop its `--exclude tests/acceptance/**` flag. Until then, run `npm run test:acceptance` as well.
-- `fixtures/deals.json` stores `expiresAtMs` values that do not match the dates in each deal's terms text. The app shows the terms text and ignores `expiresAtMs`.
 - Sample receipt times hang off a stored start time, and refresh after 12 hours. That keeps a repeated tap a true duplicate across a reload, and keeps the samples inside the 48-hour window.
 - Several dev-tool packages carry audit findings that have no non-breaking fix. They are listed with a review date in `docs/speed.yml`.
 
