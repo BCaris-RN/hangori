@@ -19,7 +19,7 @@ export default function EggPicker({ halloween, onPick, onLoadDemo }: EggPickerPr
         {COMPANION_IDS.map((id) => (
           <li key={id}>
             <button type="button" className="egg-card panel" onClick={() => onPick(id)} data-testid={`pick-${id}`}>
-              <Sprite id={id} stage={0} halloween={halloween} size={64} />
+              <Sprite id={id} stage={0} halloween={halloween} size={64} fit="contain" />
               <span className="egg-card__name">{COMPANIONS[id].name}</span>
               <span className="egg-card__species">{COMPANIONS[id].species}</span>
               <span className="egg-card__blurb">{COMPANIONS[id].blurb}</span>

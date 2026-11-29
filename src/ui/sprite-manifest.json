@@ -1,0 +1,156 @@
+{
+  "pixelArt": true,
+  "note": "Stage 0 is the egg. Each PNG is cropped tight at native size. canvas is the size of the companion's biggest frame, so stages can be drawn bottom-centred at one shared scale and growth shows.",
+  "companions": {
+    "hangori": {
+      "canvas": 80,
+      "frames": [
+        {
+          "stage": 0,
+          "w": 29,
+          "h": 38
+        },
+        {
+          "stage": 1,
+          "w": 36,
+          "h": 39
+        },
+        {
+          "stage": 2,
+          "w": 42,
+          "h": 61
+        },
+        {
+          "stage": 3,
+          "w": 50,
+          "h": 74
+        },
+        {
+          "stage": 4,
+          "w": 58,
+          "h": 80
+        }
+      ]
+    },
+    "brisket": {
+      "canvas": 72,
+      "frames": [
+        {
+          "stage": 0,
+          "w": 35,
+          "h": 47
+        },
+        {
+          "stage": 1,
+          "w": 27,
+          "h": 48
+        },
+        {
+          "stage": 2,
+          "w": 34,
+          "h": 72
+        },
+        {
+          "stage": 3,
+          "w": 48,
+          "h": 65
+        },
+        {
+          "stage": 4,
+          "w": 54,
+          "h": 72
+        }
+      ]
+    },
+    "mochi": {
+      "canvas": 62,
+      "frames": [
+        {
+          "stage": 0,
+          "w": 28,
+          "h": 34
+        },
+        {
+          "stage": 1,
+          "w": 26,
+          "h": 27
+        },
+        {
+          "stage": 2,
+          "w": 39,
+          "h": 32
+        },
+        {
+          "stage": 3,
+          "w": 49,
+          "h": 50
+        },
+        {
+          "stage": 4,
+          "w": 62,
+          "h": 49
+        }
+      ]
+    },
+    "grubble": {
+      "canvas": 78,
+      "frames": [
+        {
+          "stage": 0,
+          "w": 25,
+          "h": 30
+        },
+        {
+          "stage": 1,
+          "w": 24,
+          "h": 34
+        },
+        {
+          "stage": 2,
+          "w": 40,
+          "h": 45
+        },
+        {
+          "stage": 3,
+          "w": 54,
+          "h": 65
+        },
+        {
+          "stage": 4,
+          "w": 57,
+          "h": 78
+        }
+      ]
+    },
+    "sprig": {
+      "canvas": 116,
+      "frames": [
+        {
+          "stage": 0,
+          "w": 35,
+          "h": 49
+        },
+        {
+          "stage": 1,
+          "w": 35,
+          "h": 65
+        },
+        {
+          "stage": 2,
+          "w": 33,
+          "h": 89
+        },
+        {
+          "stage": 3,
+          "w": 51,
+          "h": 96
+        },
+        {
+          "stage": 4,
+          "w": 52,
+          "h": 116
+        }
+      ]
+    }
+  }
+}

@@ -83,8 +83,11 @@
   animation: flash 0.3s steps(3, end) 1;
 }
 
+/* Pop in, then settle into the idle bob (both animate the same wrapper). */
 .hatch__stage--born .sprite {
-  animation: hatch-pop 0.5s steps(5, end) 1;
+  animation:
+    hatch-pop 0.5s steps(5, end) 1,
+    sprite-bob 1.4s steps(2, end) 0.5s infinite;
 }
 
 @keyframes hatch-shake {

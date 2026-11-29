@@ -100,7 +100,8 @@ To regenerate the screenshots in `docs/screenshots/`: set the environment variab
 | The meal rules: `evaluateMeal` passes all 58 acceptance tests, written before the code | Receipts: the Feed uses sample receipts built from synthetic fixtures. Camera capture and on-device reading are not wired in. The reading spike passed (17 of 20 receipts, `docs/spikes/receipt-extraction.md`), so it is next |
 | The ledger: IndexedDB, serialised submits, a unique index on the receipt fingerprint, and the meal and its XP saved in one transaction | Deals: `fixtures/deals.json` behind a `DealsAdapter` interface. Link-outs open a placeholder page |
 | Companion levels, evolution stages and Halloween forms | The "demo account": a seeded local profile, not a login. No credentials exist anywhere |
-| Offline use: checked against a production build with the network off (all five screens, all 16 deals, and a counted meal) | Art: original pixel art drawn in code, placeholder quality. The app icons are still plain placeholder squares |
+| Offline use: checked against a production build with the network off (all five screens, all 16 deals, and a counted meal) | |
+| Art: original pixel art made in Adobe Firefly, cleaned into true pixel sprites by `art-source/tools` | |
 
 The rules themselves live in one place, `.kiro/steering/hangori-rules.md`, and this README does not repeat them.
 
@@ -139,6 +140,7 @@ src/ui/               Pixel sprites, XP bar, evolution overlay, navigation, them
 fixtures/             Synthetic restaurants, deals and receipts
 tests/acceptance/     Test-first meal-rule tests
 e2e/                  Playwright: smoke tests, the demo walk, the screenshot generator
+art-source/           Art sheets and the tools that cut them into the sprites in public/sprites/
 .kiro/                Steering, specs and hooks
 ```
 

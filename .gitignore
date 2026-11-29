@@ -160,3 +160,5 @@ test-results/
 playwright-report/
 spikes/receipts/node_modules/
 spikes/receipts/output/
+art-source/build/
+Claude outputs/

@@ -50,7 +50,7 @@ Rules of the product live in `.kiro/steering/hangori-rules.md`. This spec does n
 ### Visual pass
 24. THE app SHALL use one spooky retro theme (dark purple, pumpkin orange, pixel borders, scanlines) on every screen.
 25. WHEN the user prefers reduced motion, THE app SHALL turn off animation.
-26. THE sprites SHALL be original pixel art drawn in code, with no assets from other games, films or brands.
+26. THE sprites SHALL be original pixel art, with no assets from other games, films or brands.
 
 ### Documentation
 27. THE README SHALL give setup steps, screenshots, the 60-second script, what is real and what is mocked, and how specs, steering and hooks were used.
@@ -67,5 +67,5 @@ Rules of the product live in `.kiro/steering/hangori-rules.md`. This spec does n
 
 - Camera capture and OCR wiring (the spike passed; integration comes later).
 - Real food-app or deal APIs, accounts, payments, notifications.
-- Final art and icons. Sprites are placeholder-quality original pixel art.
+- Final art and icons, which this slice left as placeholders. The `new-art` slice replaced them with PNG sprites and new icons.
 - Changes to `src/contracts/`.
