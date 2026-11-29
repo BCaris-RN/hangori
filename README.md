@@ -17,6 +17,8 @@
 
 **Raise a spooky pixel creature by eating real meals, and save money doing it.**
 
+Live demo: https://hangori.vercel.app (installable, works offline).
+
 Hangori collects restaurant coupons in one place. When you log a real meal with a receipt, your companion eats, gains XP, levels up and evolves. The goal is saving money on food. It is not about eating out more, so the app is built to resist gaming: a receipt counts once, a family feast counts as one meal, and a companion eats like one person.
 
 Built for **Kiroween 2026**, category **Resurrection**: it revives the 90s virtual pet and the newspaper coupon clipper.
@@ -89,7 +91,7 @@ npm run dev                       # http://localhost:5173
 | `npm run test:acceptance` | The meal-rule acceptance and property tests |
 | `npm run e2e` | Playwright: every screen, plus the demo walk |
 
-To install it as an app, serve the production build over `localhost` or HTTPS (`npm run build`, then `npm run preview`) and use your browser's install option. No hosting is set up in this repo.
+To install it as an app, serve the production build over `localhost` or HTTPS (`npm run build`, then `npm run preview`) and use your browser's install option. Live demo: https://hangori.vercel.app (installable, works offline).
 
 To regenerate the screenshots in `docs/screenshots/`: set the environment variable `SCREENSHOTS=1` and run `npx playwright test e2e/screenshots.spec.ts`. Without it that spec is skipped, so a normal `npm run e2e` never rewrites tracked files.
 

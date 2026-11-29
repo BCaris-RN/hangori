@@ -13,8 +13,9 @@ export interface SpriteProps {
   /** "idle" bobs, "eat" chomps, "none" is still. */
   motion?: "idle" | "eat" | "none";
   /**
-   * Off by default, so every stage of a companion shares one scale and visibly grows.
-   * "contain" scales this one frame to fill the box instead (eggs in the picker).
+   * Off by default: each stage fills its own share of the box (60% for the egg up to 100%
+   * at stage 4), so a companion visibly grows. "contain" fills the whole box with this one
+   * frame instead (eggs in the picker).
    */
   fit?: Extract<SpriteFit, "contain">;
   className?: string;
@@ -25,7 +26,8 @@ const PUMPKIN = pumpkinCells();
 /**
  * One companion at one stage. Draws /sprites/<id>/<stage>.png bottom-centred in a
  * size x size box. In the Halloween form it adds a purple glow and a floating
- * jack-o'-lantern at the top-right corner (not on eggs).
+ * jack-o'-lantern beside the top-right corner of the drawn image (not on eggs). Two of its
+ * three cells sit outside the image, so it is next to the companion and not on its face.
  */
 export default function Sprite({
   id,
@@ -36,7 +38,7 @@ export default function Sprite({
   fit,
   className = "",
 }: SpriteProps) {
-  const box = imageBox(id, stage, size, fit ?? "canvas");
+  const box = imageBox(id, stage, size, fit ?? "stage");
   const label =
     stage === 0 ? `${COMPANIONS[id].name}'s egg` : `${COMPANIONS[id].name} the ${COMPANIONS[id].species}, stage ${stage}`;
   const classes = [
@@ -60,28 +62,32 @@ export default function Sprite({
       data-stage={stage}
       data-halloween={halloween}
     >
-      <img
-        className="sprite__img"
-        src={spriteUrl(id, stage)}
-        alt=""
-        width={box.width}
-        height={box.height}
-        draggable={false}
-      />
-      {halloween && stage > 0 && (
-        <svg
-          className="sprite__pumpkin"
-          width={PUMPKIN_SIZE * cell}
-          height={PUMPKIN_SIZE * cell}
-          viewBox={`0 0 ${PUMPKIN_SIZE} ${PUMPKIN_SIZE}`}
-          shapeRendering="crispEdges"
-          aria-hidden="true"
-        >
-          {PUMPKIN.map((c) => (
-            <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width={1} height={1} fill={c.fill} />
-          ))}
-        </svg>
-      )}
+      {/* Exactly the size of the drawn image, so the pumpkin anchors to the image's corner. */}
+      <span className="sprite__art" style={{ width: box.width, height: box.height }}>
+        <img
+          className="sprite__img"
+          src={spriteUrl(id, stage)}
+          alt=""
+          width={box.width}
+          height={box.height}
+          draggable={false}
+        />
+        {halloween && stage > 0 && (
+          <svg
+            className="sprite__pumpkin"
+            style={{ right: -2 * cell }}
+            width={PUMPKIN_SIZE * cell}
+            height={PUMPKIN_SIZE * cell}
+            viewBox={`0 0 ${PUMPKIN_SIZE} ${PUMPKIN_SIZE}`}
+            shapeRendering="crispEdges"
+            aria-hidden="true"
+          >
+            {PUMPKIN.map((c) => (
+              <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width={1} height={1} fill={c.fill} />
+            ))}
+          </svg>
+        )}
+      </span>
     </span>
   );
 }

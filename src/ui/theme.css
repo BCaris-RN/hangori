@@ -285,6 +285,13 @@ a {
   transform-origin: 50% 100%;
 }
 
+/* Sized to the drawn image, so the pumpkin sits on the image's own top-right corner. */
+.sprite__art {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
 .sprite__img {
   display: block;
   max-width: none;
