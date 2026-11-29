@@ -47,11 +47,14 @@ describe("fixtures/deals.json", () => {
     expect(dated.length + open.length).toBe(16);
   });
 
-  it("ends every dated deal in 2026 or the first day of 2027", () => {
+  it("keeps every deal alive past the end of judging (Jan 29, 2027), inside March and April 2027", () => {
+    const judgingEnds = Date.UTC(2027, 0, 30); // the whole of Jan 29 counts
     for (const deal of dealsFeed.deals.filter((d) => d.expiresAtMs !== null)) {
       const end = deal.expiresAtMs as number;
-      expect(end, deal.id).toBeGreaterThan(Date.UTC(2026, 0, 1));
-      expect(end, deal.id).toBeLessThanOrEqual(Date.UTC(2027, 0, 1));
+      expect(end, deal.id).toBeGreaterThan(judgingEnds);
+      expect(end, deal.id).toBeGreaterThan(Date.UTC(2027, 2, 1));
+      expect(end, deal.id).toBeLessThanOrEqual(Date.UTC(2027, 4, 1)); // a deal ending Apr 30 ends May 1, 00:00 UTC
+      expect(deal.terms, deal.id).toMatch(/Expires (Mar|Apr) \d{1,2}, 2027/);
     }
   });
 

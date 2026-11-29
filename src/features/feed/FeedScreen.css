@@ -51,6 +51,20 @@
   color: var(--orange-glow);
 }
 
+/* The companion chomps beside "+10 XP". */
+.result__eat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.sample__when {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--orange-glow);
+}
+
 .result__xp {
   display: flex;
   flex-wrap: wrap;

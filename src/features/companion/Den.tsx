@@ -33,7 +33,7 @@ export default function Den({ companions, activeId, halloween, onSelect, onHatch
                   data-testid={`den-${id}`}
                   data-stage={state.stage}
                 >
-                  <Sprite id={id} stage={state.stage} halloween={halloween} size={56} motion="none" />
+                  <Sprite id={id} stage={state.stage} halloween={halloween} size={96} motion="none" />
                   <span className="den__name">{info.name}</span>
                   <span className="den__stage">
                     Stage {state.stage} · {STAGE_NAMES[state.stage]}
@@ -47,7 +47,7 @@ export default function Den({ companions, activeId, halloween, onSelect, onHatch
                   data-testid={`den-${id}`}
                   data-stage="0"
                 >
-                  <Sprite id={id} stage={0} halloween={halloween} size={56} />
+                  <Sprite id={id} stage={0} halloween={halloween} size={96} />
                   <span className="den__name">{info.name}</span>
                   <span className="den__stage">Tap to hatch</span>
                 </button>

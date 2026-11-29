@@ -7,6 +7,7 @@ import {
   type DealsFeed,
 } from "@/contracts/index";
 import { createMealLedger, type LedgerSnapshot, type MealLedger, type SubmitResult } from "@/domain/meals/ledger";
+import { nearestMeal, type NearestMeal } from "@/domain/meals/gap";
 import { HOUR_MS } from "@/domain/meals/time";
 import { findDeal, mockDealsAdapter, type DealsAdapter } from "./deals";
 import { buildDemoSeed } from "./demo/seed";
@@ -22,6 +23,8 @@ function appLedger(): MealLedger {
 
 export interface FeedOutcome extends SubmitResult {
   sampleId: string;
+  /** The counted meal closest in time to this receipt, for explaining a "too soon" result. */
+  nearest: NearestMeal | null;
 }
 
 export interface Profile {
@@ -32,6 +35,8 @@ export interface Profile {
   active: CompanionState | null;
   halloween: boolean;
   demo: boolean;
+  /** Anchor for the sample receipts' purchase times, or null until the profile has loaded. */
+  sampleEpochMs: number | null;
   meals: CountedMeal[];
   totalXp: number;
   totalSavedCents: number;
@@ -59,6 +64,7 @@ function derive(snapshot: LedgerSnapshot) {
     active: activeId ? (companions[activeId] ?? null) : null,
     halloween: snapshot.meta.halloween,
     demo: snapshot.meta.demo,
+    sampleEpochMs: snapshot.meta.sampleEpochMs,
     meals,
     totalXp: meals.reduce((sum, m) => sum + m.xpAwarded, 0),
     totalSavedCents: meals.reduce((sum, m) => sum + (m.savedCents ?? 0), 0),
@@ -123,6 +129,7 @@ export function ProfileProvider({ children, ledger: injected, dealsAdapter = moc
       active: null,
       halloween: true,
       demo: false,
+      sampleEpochMs: null,
       meals: [],
       totalXp: 0,
       totalSavedCents: 0,
@@ -153,13 +160,16 @@ export function ProfileProvider({ children, ledger: injected, dealsAdapter = moc
         if (!activeId) throw new Error("Pick a companion first");
         const nowMs = Date.now();
         const extraction = sample.build(sampleEpochMs ?? nowMs);
+        // Read before submitting: a receipt that does not count leaves the meals unchanged.
+        const nearest =
+          extraction.purchasedAtMs === null ? null : nearestMeal(extraction.purchasedAtMs, snapshot.meals);
         const deal = deals ? findDeal(deals, extraction.dealId) : undefined;
         const result = await ledger.submit(extraction, nowMs, {
           companionId: activeId,
           savedCents: deal?.estimatedSavingsCents ?? null,
         });
         await refresh();
-        return { ...result, sampleId };
+        return { ...result, sampleId, nearest };
       },
       async loadDemoDen() {
         await ledger.replaceAll(buildDemoSeed(Date.now()));
