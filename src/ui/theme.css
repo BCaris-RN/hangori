@@ -275,31 +275,56 @@ a {
 }
 
 /* Sprites */
+/* The wrapper is a size x size box; the art is bottom-centred inside it. */
 .sprite {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: 50% 100%;
+}
+
+/* Sized to the drawn image, so the pumpkin sits on the image's own top-right corner. */
+.sprite__art {
+  position: relative;
   display: block;
+  flex: none;
+}
+
+.sprite__img {
+  display: block;
+  max-width: none;
   image-rendering: pixelated;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Halloween form: a soft purple glow on the art, plus the pumpkin overlay below. */
+.sprite--halloween .sprite__img {
+  filter: drop-shadow(0 0 6px rgba(178, 92, 255, 0.8));
+}
+
+.sprite__pumpkin {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: block;
   overflow: visible;
+  pointer-events: none;
+  animation: orbit 3.2s steps(8, end) infinite;
 }
 
-.sprite--halloween {
-  filter: drop-shadow(0 0 5px rgba(178, 92, 255, 0.9));
-}
-
-.sprite--motion-idle .sprite__body {
+.sprite--motion-idle {
   animation: sprite-bob 1.4s steps(2, end) infinite;
 }
 
-.sprite--motion-eat .sprite__body {
+.sprite--motion-eat {
   animation: sprite-chomp 0.45s steps(3, end) 3;
 }
 
-.sprite--egg .sprite__body {
-  transform-origin: 8px 13px;
+.sprite--egg {
   animation: egg-wobble 2.4s steps(4, end) infinite;
-}
-
-.sprite__orbit {
-  animation: orbit 3.2s steps(8, end) infinite;
 }
 
 @keyframes sprite-bob {
@@ -308,7 +333,7 @@ a {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-0.5px);
+    transform: translateY(-3px);
   }
 }
 
@@ -318,7 +343,7 @@ a {
     transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-1px) scale(1.04);
+    transform: translateY(-4px) scale(1.05);
   }
 }
 
@@ -341,13 +366,13 @@ a {
     transform: translate(0, 0);
   }
   25% {
-    transform: translate(-0.5px, 0.5px);
+    transform: translate(-1px, 1px);
   }
   50% {
-    transform: translate(0, 1px);
+    transform: translate(0, 2px);
   }
   75% {
-    transform: translate(0.5px, 0.5px);
+    transform: translate(1px, 1px);
   }
 }
 

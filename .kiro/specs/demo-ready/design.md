@@ -10,7 +10,7 @@ This slice finishes the meal rules, adds companion progression, and builds the d
 src/domain/meals/        fingerprint.ts, evaluate.ts (pure), wait.ts, ledger.ts (storage + atomic XP)
 src/domain/companions/   stages.ts (levels, stages, applyXp), roster.ts (names and species)
 src/app/                 ProfileProvider (React state over the ledger), deals adapter, demo seed, sample receipts
-src/ui/                  Sprite engine, XpBar, EvolutionOverlay, BottomNav, theme.css
+src/ui/                  Sprite (PNG art plus the Halloween pumpkin), XpBar, EvolutionOverlay, BottomNav, theme.css
 src/features/<feature>/  Screens: companion, deals, feed, savings, settings
 ```
 
@@ -40,7 +40,7 @@ XP thresholds (default rules): stage 2 at 20 XP, stage 3 at 50, stage 4 at 100. 
 1. The sum of companion XP equals the sum of `xpAwarded` over counted meals, for any sequence of submissions.
 2. XP never decreases after any submission.
 3. A companion's stage is a monotonic function of its XP.
-4. Every sprite grid is 16 by 16 and uses only palette keys.
+4. Every companion has a PNG sprite for the egg and each of the four stages, and each file's size matches `src/ui/sprite-manifest.json`.
 5. The seeded profile obeys the meal rules and keeps property 1.
 6. The meal acceptance and property tests in `tests/acceptance/` pass unchanged.
 

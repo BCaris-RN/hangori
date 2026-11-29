@@ -17,6 +17,8 @@
 
 **Raise a spooky pixel creature by eating real meals, and save money doing it.**
 
+Live demo: https://hangori.vercel.app (installable, works offline).
+
 Hangori collects restaurant coupons in one place. When you log a real meal with a receipt, your companion eats, gains XP, levels up and evolves. The goal is saving money on food. It is not about eating out more, so the app is built to resist gaming: a receipt counts once, a family feast counts as one meal, and a companion eats like one person.
 
 Built for **Kiroween 2026**, category **Resurrection**: it revives the 90s virtual pet and the newspaper coupon clipper.
@@ -89,7 +91,7 @@ npm run dev                       # http://localhost:5173
 | `npm run test:acceptance` | The meal-rule acceptance and property tests |
 | `npm run e2e` | Playwright: every screen, plus the demo walk |
 
-To install it as an app, serve the production build over `localhost` or HTTPS (`npm run build`, then `npm run preview`) and use your browser's install option. No hosting is set up in this repo.
+To install it as an app, serve the production build over `localhost` or HTTPS (`npm run build`, then `npm run preview`) and use your browser's install option. Live demo: https://hangori.vercel.app (installable, works offline).
 
 To regenerate the screenshots in `docs/screenshots/`: set the environment variable `SCREENSHOTS=1` and run `npx playwright test e2e/screenshots.spec.ts`. Without it that spec is skipped, so a normal `npm run e2e` never rewrites tracked files.
 
@@ -100,7 +102,8 @@ To regenerate the screenshots in `docs/screenshots/`: set the environment variab
 | The meal rules: `evaluateMeal` passes all 58 acceptance tests, written before the code | Receipts: the Feed uses sample receipts built from synthetic fixtures. Camera capture and on-device reading are not wired in. The reading spike passed (17 of 20 receipts, `docs/spikes/receipt-extraction.md`), so it is next |
 | The ledger: IndexedDB, serialised submits, a unique index on the receipt fingerprint, and the meal and its XP saved in one transaction | Deals: `fixtures/deals.json` behind a `DealsAdapter` interface. Link-outs open a placeholder page |
 | Companion levels, evolution stages and Halloween forms | The "demo account": a seeded local profile, not a login. No credentials exist anywhere |
-| Offline use: checked against a production build with the network off (all five screens, all 16 deals, and a counted meal) | Art: original pixel art drawn in code, placeholder quality. The app icons are still plain placeholder squares |
+| Offline use: checked against a production build with the network off (all five screens, all 16 deals, and a counted meal) | |
+| Art: original pixel art made in Adobe Firefly, cleaned into true pixel sprites by `art-source/tools` | |
 
 The rules themselves live in one place, `.kiro/steering/hangori-rules.md`, and this README does not repeat them.
 
@@ -139,6 +142,7 @@ src/ui/               Pixel sprites, XP bar, evolution overlay, navigation, them
 fixtures/             Synthetic restaurants, deals and receipts
 tests/acceptance/     Test-first meal-rule tests
 e2e/                  Playwright: smoke tests, the demo walk, the screenshot generator
+art-source/           Art sheets and the tools that cut them into the sprites in public/sprites/
 .kiro/                Steering, specs and hooks
 ```
 
