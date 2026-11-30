@@ -6,6 +6,8 @@ import { levelForXp } from "@/domain/companions/stages";
 import { formatAgo, formatGap, formatWait } from "@/domain/meals/time";
 import { SAMPLE_RECEIPTS, type SampleReceipt } from "@/app/demo/samples";
 import { useProfile, type FeedOutcome } from "@/app/ProfileProvider";
+import { useDeviceSettings } from "@/app/deviceSettings";
+import { playSfx } from "@/juice/sfx";
 import EvolutionOverlay from "@/ui/EvolutionOverlay";
 import Sprite from "@/ui/Sprite";
 import XpBar from "@/ui/XpBar";
@@ -113,6 +115,7 @@ export default function FeedScreen() {
   const profile = useProfile();
   const navigate = useNavigate();
   const now = useNow(30_000);
+  const [device] = useDeviceSettings();
   const [shown, setShown] = useState<Shown | null>(null);
   const [evolution, setEvolution] = useState<FeedOutcome | null>(null);
   const [busy, setBusy] = useState(false);
@@ -134,6 +137,15 @@ export default function FeedScreen() {
       const outcome = await profile.feed(sampleId);
       setShown({ outcome, at: Date.now() });
       if (outcome.evolved) setEvolution(outcome);
+      if (outcome.decision.outcome === "counted") {
+        playSfx("chomp", device);
+        // Evolve is the bigger fanfare, so it replaces levelup when both apply.
+        const follow = outcome.evolved ? "evolve" : outcome.leveledUp ? "levelup" : null;
+        if (follow) setTimeout(() => playSfx(follow, device), 250);
+      } else {
+        // too_soon, daily_limit, duplicate, other rejections and review all buzz.
+        playSfx("buzz", device);
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
