@@ -31,7 +31,15 @@ export default function App() {
       if (!(target instanceof Element)) return;
       const el = target.closest("button, [role='button'], .btn");
       if (!el || (el as HTMLButtonElement).disabled || el.getAttribute("aria-disabled") === "true") return;
-      playSfx("tap", deviceRef.current);
+      // The first tap (the splash button) lands while the context is still suspended,
+      // so resume it and play the tap once it is running.
+      const c = getAudioContext();
+      const play = () => playSfx("tap", deviceRef.current);
+      if (c && c.state !== "running") {
+        c.resume().then(play, () => undefined);
+      } else {
+        play();
+      }
       vibrate("tap", deviceRef.current);
     };
     document.addEventListener("click", onClick, true);
@@ -68,7 +76,7 @@ export default function App() {
     };
   }, [audioUnlocked, unlockAndWatch]);
 
-  // Start, stop, and re-volume the music loop. Off by default.
+  // Start, stop, and re-volume the music loop. On by default (video priority).
   useEffect(() => {
     if (device.musicOn && audioUnlocked) {
       startMusic(device.musicVolume);

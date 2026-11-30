@@ -16,7 +16,7 @@ export const DEFAULT_DEVICE_SETTINGS: DeviceSettings = {
   sky: "auto",
   soundOn: true,
   soundVolume: 0.6,
-  musicOn: false,
+  musicOn: true,
   musicVolume: 0.5,
   hapticsOn: true,
 };
