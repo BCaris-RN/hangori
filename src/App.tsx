@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Splash from "./juice/Splash";
-import { playSfx, unlockAudio } from "./juice/sfx";
+import { getAudioContext, isAudioUnlocked, playSfx, unlockAudio } from "./juice/sfx";
+import { setMusicVolume, startMusic, stopMusic } from "./juice/music";
 import { vibrate } from "./juice/haptics";
 import { useDeviceSettings } from "./app/deviceSettings";
 import { ProfileProvider } from "./app/ProfileProvider";
@@ -35,12 +36,74 @@ export default function App() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
+  // True once the audio context has been running at least once. It never goes back to false,
+  // so the loop keeps its place when the page is hidden and the context is suspended.
+  const [audioUnlocked, setAudioUnlocked] = useState(isAudioUnlocked);
+  const watchedCtx = useRef<AudioContext | null>(null);
+
+  const unlockAndWatch = useRef(() => {
+    unlockAudio();
+    const c = getAudioContext();
+    if (!c) return;
+    const sync = () => {
+      if (c.state === "running") setAudioUnlocked(true);
+    };
+    if (watchedCtx.current !== c) {
+      watchedCtx.current = c;
+      c.addEventListener("statechange", sync);
+    }
+    sync();
+  }).current;
+
+  // ?nosplash has no start tap, so unlock on the first gesture. Keep trying until it works.
+  useEffect(() => {
+    if (audioUnlocked) return;
+    const onGesture = () => unlockAndWatch();
+    const events = ["pointerdown", "keydown", "click"] as const;
+    for (const ev of events) document.addEventListener(ev, onGesture, true);
+    return () => {
+      for (const ev of events) document.removeEventListener(ev, onGesture, true);
+    };
+  }, [audioUnlocked, unlockAndWatch]);
+
+  // Start, stop, and re-volume the music loop. Off by default.
+  useEffect(() => {
+    if (device.musicOn && audioUnlocked) {
+      startMusic(device.musicVolume);
+      setMusicVolume(device.musicVolume);
+    } else {
+      stopMusic();
+    }
+  }, [device.musicOn, device.musicVolume, audioUnlocked]);
+
+  useEffect(() => stopMusic, []);
+
+  // Pause while hidden, resume when visible and music is on.
+  useEffect(() => {
+    const onVisibility = () => {
+      const c = getAudioContext();
+      if (!c || !deviceRef.current.musicOn) return;
+      if (document.hidden) {
+        void c.suspend().catch(() => undefined);
+      } else {
+        void c
+          .resume()
+          .then(() => {
+            if (deviceRef.current.musicOn) startMusic(deviceRef.current.musicVolume);
+          })
+          .catch(() => undefined);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
   return (
     <BrowserRouter>
       {showSplash && (
         <Splash
           onStart={() => {
-            unlockAudio();
+            unlockAndWatch();
             setShowSplash(false);
           }}
         />
