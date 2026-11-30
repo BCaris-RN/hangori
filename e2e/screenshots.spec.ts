@@ -21,7 +21,7 @@ async function feed(page: Page, sampleId: string) {
 test("README screenshots", async ({ page }) => {
   test.setTimeout(120_000);
 
-  await page.goto("/");
+  await page.goto("/?nosplash");
   await expect(page.getByTestId("egg-picker")).toBeVisible();
   await shot(page, "01-pick-companion");
 

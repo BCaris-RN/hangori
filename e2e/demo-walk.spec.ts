@@ -11,7 +11,7 @@ test("60-second happy path: pick a companion, log meals, level up, evolve", asyn
   const started = Date.now();
 
   // 1. Pick a companion and watch it hatch (no skipping, the real animation runs).
-  await page.goto("/");
+  await page.goto("/?nosplash");
   await expect(page.getByTestId("egg-picker")).toBeVisible();
   await page.getByTestId("pick-hangori").click();
   await expect(page.getByTestId("hatch-scene")).toBeVisible();
@@ -53,7 +53,7 @@ test("60-second happy path: pick a companion, log meals, level up, evolve", asyn
 });
 
 test("tries to game it: duplicate, family order, too soon, and the rest", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?nosplash");
   await page.getByTestId("pick-hangori").click();
   await expect(page.getByTestId("companion-home")).toBeVisible({ timeout: 10_000 });
   await page.getByTestId("nav-feed").click();
@@ -105,7 +105,7 @@ test("tries to game it: duplicate, family order, too soon, and the rest", async 
 });
 
 test("keeps progress after a reload and still refuses the same receipt", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?nosplash");
   await page.getByTestId("pick-mochi").click();
   await expect(page.getByTestId("companion-home")).toBeVisible({ timeout: 10_000 });
   await page.getByTestId("nav-feed").click();
@@ -121,7 +121,7 @@ test("keeps progress after a reload and still refuses the same receipt", async (
 });
 
 test("the demo den has a companion at every stage and an egg waiting", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?nosplash");
   await page.getByTestId("load-demo").click();
   await expect(page.getByTestId("companion-home")).toBeVisible();
   await expect(page.getByTestId("companion-name")).toHaveText("Brisket the Dwarf");
@@ -147,7 +147,7 @@ test("the demo den has a companion at every stage and an egg waiting", async ({ 
 });
 
 test("reset returns to the egg picker", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?nosplash");
   await page.getByTestId("load-demo").click();
   await expect(page.getByTestId("companion-home")).toBeVisible();
   await page.getByTestId("nav-settings").click();
@@ -158,7 +158,7 @@ test("reset returns to the egg picker", async ({ page }) => {
 });
 
 test("shows each sample receipt's purchase time on its card", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?nosplash");
   await page.getByTestId("pick-hangori").click();
   await expect(page.getByTestId("companion-home")).toBeVisible({ timeout: 10_000 });
   await page.getByTestId("nav-feed").click();
@@ -181,7 +181,7 @@ test("shows each sample receipt's purchase time on its card", async ({ page }) =
 });
 
 test("opens an in-app note for a deal, not another site, and closes it", async ({ page }) => {
-  await page.goto("/deals");
+  await page.goto("/deals?nosplash");
   await expect(page.getByTestId("deal-deal-sb-01")).toBeVisible();
 
   // Sixteen buttons with the generic label, and no links out of the app.
@@ -209,7 +209,7 @@ test("opens an in-app note for a deal, not another site, and closes it", async (
 });
 
 test("shows deals with generic labels and no brand names", async ({ page }) => {
-  await page.goto("/deals");
+  await page.goto("/deals?nosplash");
   await expect(page.getByTestId("deal-deal-sb-01")).toBeVisible();
   const text = (await page.locator("body").innerText()).toLowerCase();
   for (const brand of ["doordash", "uber eats", "grubhub", "postmates", "instacart"]) {

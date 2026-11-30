@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Splash from "./juice/Splash";
 import { ProfileProvider } from "./app/ProfileProvider";
 import BottomNav from "./ui/BottomNav";
 import CompanionScreen from "./features/companion/CompanionScreen";
@@ -10,8 +12,11 @@ import "./ui/theme.css";
 import "./App.css";
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(() => !new URLSearchParams(window.location.search).has("nosplash"));
+
   return (
     <BrowserRouter>
+      {showSplash && <Splash onStart={() => setShowSplash(false)} />}
       <ProfileProvider>
         <div className="app">
           <main className="app-content">

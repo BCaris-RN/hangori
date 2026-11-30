@@ -23,8 +23,8 @@ export default defineConfig({
         name: "Hangori",
         short_name: "Hangori",
         description: "Save money on food. Feed your companion.",
-        theme_color: "#1a1a2e",
-        background_color: "#1a1a2e",
+        theme_color: "#fff6e4",
+        background_color: "#fff6e4",
         display: "standalone",
         start_url: "/",
         icons: [
