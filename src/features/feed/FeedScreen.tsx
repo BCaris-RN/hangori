@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { defaultMealRules } from "@/contracts/index";
 import { COMPANIONS } from "@/domain/companions/roster";
 import { levelForXp } from "@/domain/companions/stages";
-import { formatWait } from "@/domain/meals/time";
+import { formatAgo, formatGap, formatWait } from "@/domain/meals/time";
 import { SAMPLE_RECEIPTS, type SampleReceipt } from "@/app/demo/samples";
 import { useProfile, type FeedOutcome } from "@/app/ProfileProvider";
 import EvolutionOverlay from "@/ui/EvolutionOverlay";
@@ -15,29 +16,72 @@ interface Shown {
   at: number;
 }
 
-/** Plain-words headline and body for a decision. */
-function describe(shown: Shown, name: string): { title: string; body: string } {
+/** Re-reads the clock every so often, so "50 min ago" does not go stale on a screen left open. */
+function useNow(everyMs: number): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), everyMs);
+    return () => clearInterval(id);
+  }, [everyMs]);
+  return now;
+}
+
+/** The "too soon" rule in plain words, with this receipt's own numbers in it. */
+function tooSoonRule(nearest: FeedOutcome["nearest"]): string | null {
+  if (!nearest) return null;
+  const hours = defaultMealRules.minHoursBetweenMeals;
+  const where = nearest.receiptIsAfter ? "after your last meal" : "before a meal you already logged";
+  return `This receipt is only ${formatGap(nearest.gapMs)} ${where}, and meals need ${hours} ${
+    hours === 1 ? "hour" : "hours"
+  } between them.`;
+}
+
+/** Plain-words headline and lines for a decision. */
+function describe(shown: Shown, name: string): { title: string; lines: string[] } {
   const { decision } = shown.outcome;
   switch (decision.reasonCode) {
     case "counted":
       return {
         title: "Meal counted!",
-        body: `${name} ate and gained ${decision.xpAwarded} XP.`,
+        lines: [`${name} ate and gained ${decision.xpAwarded} XP.`],
       };
     case "too_soon":
     case "daily_limit": {
       const wait = formatWait((decision.nextEligibleAtMs ?? shown.at) - shown.at);
-      return { title: `${name} is full.`, body: `Next meal in ${wait}.` };
+      const rule = decision.reasonCode === "too_soon" ? tooSoonRule(shown.outcome.nearest) : null;
+      return {
+        title: `${name} is full.`,
+        lines: rule ? [rule, `Next meal in ${wait}.`] : [`Next meal in ${wait}.`],
+      };
     }
     default:
       return {
         title: decision.outcome === "needs_review" ? "Needs a quick look" : "Not counted",
-        body: decision.reason,
+        lines: [decision.reason],
       };
   }
 }
 
-function SampleButton({ sample, busy, onTap }: { sample: SampleReceipt; busy: boolean; onTap: (id: string) => void }) {
+/** When a sample receipt says it was bought, for its card. */
+function whenLabel(sample: SampleReceipt, epochMs: number | null, nowMs: number): string | null {
+  if (epochMs === null) return null;
+  const purchasedAtMs = sample.build(epochMs).purchasedAtMs;
+  if (purchasedAtMs === null) return sample.noTimeLabel ?? "No purchase time";
+  const age = nowMs - purchasedAtMs;
+  return age < 0 ? `Dated ${formatAgo(age)}` : `Bought ${formatAgo(age)}`;
+}
+
+function SampleButton({
+  sample,
+  when,
+  busy,
+  onTap,
+}: {
+  sample: SampleReceipt;
+  when: string | null;
+  busy: boolean;
+  onTap: (id: string) => void;
+}) {
   return (
     <li>
       <button
@@ -53,6 +97,11 @@ function SampleButton({ sample, busy, onTap }: { sample: SampleReceipt; busy: bo
         <span className="sample__text">
           <span className="sample__title">{sample.title}</span>
           <span className="sample__detail">{sample.detail}</span>
+          {when && (
+            <span className="sample__when" data-testid={`sample-when-${sample.id}`}>
+              {when}
+            </span>
+          )}
           <span className="sample__expect">{sample.expect}</span>
         </span>
       </button>
@@ -62,6 +111,8 @@ function SampleButton({ sample, busy, onTap }: { sample: SampleReceipt; busy: bo
 
 export default function FeedScreen() {
   const profile = useProfile();
+  const navigate = useNavigate();
+  const now = useNow(30_000);
   const [shown, setShown] = useState<Shown | null>(null);
   const [evolution, setEvolution] = useState<FeedOutcome | null>(null);
   const [busy, setBusy] = useState(false);
@@ -92,6 +143,9 @@ export default function FeedScreen() {
 
   const described = shown ? describe(shown, name) : null;
   const counted = shown?.outcome.decision.outcome === "counted";
+  const card = (s: SampleReceipt) => (
+    <SampleButton key={s.id} sample={s} when={whenLabel(s, profile.sampleEpochMs, now)} busy={busy} onTap={tap} />
+  );
 
   return (
     <div className="screen" data-testid="screen-feed">
@@ -141,16 +195,31 @@ export default function FeedScreen() {
               aria-live="polite"
             >
               <h2 className="result__title">{described.title}</h2>
-              <p className="result__body">{described.body}</p>
-              {counted && (
-                <p className="result__xp" data-testid="feed-xp">
-                  +{shown.outcome.decision.xpAwarded} XP
-                  {shown.outcome.leveledUp && (
-                    <span className="chip chip--orange" data-testid="feed-levelup">
-                      Level up! {shown.outcome.fromLevel} → {shown.outcome.toLevel}
-                    </span>
-                  )}
+              {described.lines.map((line) => (
+                <p key={line} className="result__body">
+                  {line}
                 </p>
+              ))}
+              {counted && (
+                <div className="result__eat">
+                  {/* Remounted for every result, so the chomp plays again on each counted meal. */}
+                  <Sprite
+                    key={shown.at}
+                    id={shown.outcome.companion.id}
+                    stage={shown.outcome.companion.stage}
+                    halloween={shown.outcome.companion.halloween}
+                    size={72}
+                    motion="eat"
+                  />
+                  <p className="result__xp" data-testid="feed-xp">
+                    +{shown.outcome.decision.xpAwarded} XP
+                    {shown.outcome.leveledUp && (
+                      <span className="chip chip--orange" data-testid="feed-levelup">
+                        Level up! {shown.outcome.fromLevel} → {shown.outcome.toLevel}
+                      </span>
+                    )}
+                  </p>
+                </div>
               )}
               {!counted && (
                 <p className="result__code">Rule: {shown.outcome.decision.reasonCode.replace(/_/g, " ")} · 0 XP</p>
@@ -165,22 +234,14 @@ export default function FeedScreen() {
             <p className="lede">
               Tap a sample receipt. These are made-up receipts that go through the same rules as a real one.
             </p>
-            <ul className="samples">
-              {SAMPLE_RECEIPTS.filter((s) => s.group === "meal").map((s) => (
-                <SampleButton key={s.id} sample={s} busy={busy} onTap={tap} />
-              ))}
-            </ul>
+            <ul className="samples">{SAMPLE_RECEIPTS.filter((s) => s.group === "meal").map(card)}</ul>
           </section>
 
           <section aria-labelledby="gaming-title">
             <h2 id="gaming-title" className="section-title">
               Try to game it
             </h2>
-            <ul className="samples">
-              {SAMPLE_RECEIPTS.filter((s) => s.group === "gaming").map((s) => (
-                <SampleButton key={s.id} sample={s} busy={busy} onTap={tap} />
-              ))}
-            </ul>
+            <ul className="samples">{SAMPLE_RECEIPTS.filter((s) => s.group === "gaming").map(card)}</ul>
           </section>
 
           <p className="fineprint">
@@ -196,7 +257,10 @@ export default function FeedScreen() {
           fromStage={evolution.fromStage}
           toStage={evolution.toStage}
           halloween={evolution.companion.halloween}
-          onClose={() => setEvolution(null)}
+          onClose={() => {
+            setEvolution(null);
+            navigate("/");
+          }}
         />
       )}
     </div>

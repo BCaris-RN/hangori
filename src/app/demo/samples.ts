@@ -18,6 +18,8 @@ export interface SampleReceipt {
   group: "meal" | "gaming";
   /** What a judge should see when they tap it. */
   expect: string;
+  /** What the card says in place of "8 hours ago" when the receipt has no purchase time. */
+  noTimeLabel?: string;
   build(epochMs: number): ReceiptExtraction;
 }
 
@@ -119,6 +121,7 @@ export const SAMPLE_RECEIPTS: SampleReceipt[] = [
     detail: "Wumplewick Wok · $18.50",
     group: "gaming",
     expect: "Sent to review. No XP, and no guessing.",
+    noTimeLabel: "No purchase time printed",
     build: () => ({ ...fixture(8), purchasedAtMs: null }),
   },
   {
@@ -128,6 +131,7 @@ export const SAMPLE_RECEIPTS: SampleReceipt[] = [
     detail: "Unreadable",
     group: "gaming",
     expect: "Sent to review with a reason.",
+    noTimeLabel: "Purchase time unreadable",
     build: () => fixture(4),
   },
 ];

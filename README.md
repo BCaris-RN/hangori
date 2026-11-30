@@ -38,7 +38,7 @@ All data is synthetic. There is no account, no login and no backend. Everything 
   </tr>
   <tr>
     <td><img src="docs/screenshots/05-evolution.png" width="200" alt="Hangori evolves into a Scamp"></td>
-    <td><img src="docs/screenshots/07-too-soon.png" width="200" alt="Hangori is full. Next meal in 2h 10m."></td>
+    <td><img src="docs/screenshots/07-too-soon.png" width="200" alt="Hangori is full. This receipt is only 30 min after your last meal, and meals need 3 hours between them. Next meal in 2h 10m."></td>
     <td><img src="docs/screenshots/12-demo-den.png" width="200" alt="The demo den: a companion at every stage"></td>
   </tr>
   <tr>
@@ -47,7 +47,7 @@ All data is synthetic. There is no account, no login and no backend. Everything 
     <td align="center">The demo den</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/09-deals.png" width="200" alt="Deals with generic link-outs"></td>
+    <td><img src="docs/screenshots/09-deals.png" width="200" alt="Deals with generic Open in your food app buttons"></td>
     <td><img src="docs/screenshots/10-savings.png" width="200" alt="Savings total"></td>
     <td><img src="docs/screenshots/11-settings.png" width="200" alt="Settings and the meal rules in play"></td>
   </tr>
@@ -56,6 +56,16 @@ All data is synthetic. There is no account, no login and no backend. Everything 
     <td align="center">Savings</td>
     <td align="center">Settings</td>
   </tr>
+  <tr>
+    <td><img src="docs/screenshots/13-deal-note.png" width="200" alt="The in-app note that Open in your food app shows"></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center">Deal note</td>
+    <td></td>
+    <td></td>
+  </tr>
 </table>
 
 ## Try it in 60 seconds
@@ -63,10 +73,11 @@ All data is synthetic. There is no account, no login and no backend. Everything 
 The app is phone-first, so use a phone-sized window (or your browser's device mode).
 
 1. **Pick a companion.** Tap Hangori's egg and watch it hatch.
-2. **Feed it.** Tap **Feed Hangori**, then **Burger and fries**. The meal counts: **+10 XP** and a level-up.
-3. **Evolve it.** Tap **Street tacos**. It is the second meal, so Hangori evolves into a Scamp, in its Halloween form.
-4. **Try to cheat.** Tap **Same burger, photographed again** (rejected as already eaten), then **Another meal right away** (**Hangori is full. Next meal in 2h 10m.**). Tap **Family feast** for a $108.50 order: it counts as one meal, with the same 10 XP as the $14.97 burger.
+2. **Feed it.** Tap **Feed Hangori**, then **Burger and fries**. Each sample card says when its receipt was bought. The meal counts: **+10 XP**, a level-up, and Hangori chomps in the result card.
+3. **Evolve it.** Tap **Street tacos**. It is the second meal, so Hangori evolves into a Scamp, in its Halloween form. Tap **Meet your Scamp** and you land on the Companion screen.
+4. **Try to cheat.** Back on **Feed**, tap **Same burger, photographed again** (rejected as already eaten), then **Another meal right away**. The result cites the rule: **Hangori is full. This receipt is only 30 min after your last meal, and meals need 3 hours between them.** and then **Next meal in 2h 10m.** Tap **Family feast** for a $108.50 order: it counts as one meal, with the same 10 XP as the $14.97 burger.
 5. **See the rest.** The other samples cover a hardware store, a three-day-old receipt, a future date, a receipt with no time and an unreadable one. Each shows its reason in plain words and awards no XP.
+6. **Browse deals.** On **Deals**, tap **Open in your food app**. A note says what the full app would do with the deal's code, and you stay in the app.
 
 Want to see every stage at once? On the first screen tap **Load the demo den** (also in Settings). It loads one companion at each of the four stages and leaves Hangori's egg waiting, so you can run the steps above from there. **Reset everything** in Settings starts over.
 
@@ -100,7 +111,7 @@ To regenerate the screenshots in `docs/screenshots/`: set the environment variab
 | Real | Mocked or not built |
 |---|---|
 | The meal rules: `evaluateMeal` passes all 58 acceptance tests, written before the code | Receipts: the Feed uses sample receipts built from synthetic fixtures. Camera capture and on-device reading are not wired in. The reading spike passed (17 of 20 receipts, `docs/spikes/receipt-extraction.md`), so it is next |
-| The ledger: IndexedDB, serialised submits, a unique index on the receipt fingerprint, and the meal and its XP saved in one transaction | Deals: `fixtures/deals.json` behind a `DealsAdapter` interface. Link-outs open a placeholder page |
+| The ledger: IndexedDB, serialised submits, a unique index on the receipt fingerprint, and the meal and its XP saved in one transaction | Deals: `fixtures/deals.json` behind a `DealsAdapter` interface. **Open in your food app** opens an in-app note, not another site |
 | Companion levels, evolution stages and Halloween forms | The "demo account": a seeded local profile, not a login. No credentials exist anywhere |
 | Offline use: checked against a production build with the network off (all five screens, all 16 deals, and a counted meal) | |
 | Art: original pixel art made in Adobe Firefly, cleaned into true pixel sprites by `art-source/tools` | |

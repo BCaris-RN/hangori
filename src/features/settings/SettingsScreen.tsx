@@ -57,7 +57,7 @@ export default function SettingsScreen() {
           />
           <span>Halloween forms 🎃</span>
         </label>
-        <p className="fineprint">Glowing eyes, bat wings and a floating jack-o'-lantern.</p>
+        <p className="fineprint">A purple glow and a floating jack-o'-lantern.</p>
       </section>
 
       <section className="panel" aria-labelledby="rules-title">

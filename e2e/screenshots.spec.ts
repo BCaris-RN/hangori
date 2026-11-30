@@ -39,21 +39,27 @@ test("README screenshots", async ({ page }) => {
   await expect(page.getByTestId("evolution-overlay")).toBeVisible();
   await page.waitForTimeout(2400); // after the flash has settled
   await shot(page, "05-evolution");
-  await page.getByTestId("evolution-continue").click();
+  await page.getByTestId("evolution-continue").click(); // closes the popup and goes to Companion
 
+  await expect(page.getByTestId("screen-companion")).toBeVisible();
+  await expect(page.getByTestId("companion-stage")).toContainText("Stage 2");
+  await page.waitForTimeout(900);
+  await shot(page, "08-companion-evolved");
+
+  await page.getByTestId("nav-feed").click();
   await feed(page, "again");
   await shot(page, "06-duplicate-rejected");
   await feed(page, "noodles");
   await shot(page, "07-too-soon");
 
-  await page.getByTestId("nav-companion").click();
-  await expect(page.getByTestId("companion-stage")).toContainText("Stage 2");
-  await page.waitForTimeout(900);
-  await shot(page, "08-companion-evolved");
-
   await page.getByTestId("nav-deals").click();
   await expect(page.getByTestId("deal-deal-sb-01")).toBeVisible();
   await shot(page, "09-deals");
+  await page.getByTestId("open-deal-sb-01").click();
+  await expect(page.getByTestId("food-app-sheet")).toBeVisible();
+  await page.waitForTimeout(500); // after the sheet has slid up
+  await shot(page, "13-deal-note");
+  await page.getByTestId("sheet-close").click();
 
   await page.getByTestId("nav-savings").click();
   await expect(page.getByTestId("savings-total")).toHaveText("$7.98");

@@ -36,10 +36,13 @@ Rules of the product live in `.kiro/steering/hangori-rules.md`. This spec does n
 15. THE Feed screen SHALL offer sample receipts that cover: a counted meal, a second counted meal, a family order, a duplicate, a too-soon meal, a non-food receipt, a too-old receipt, a future-dated receipt, a receipt with no time, and an unreadable receipt.
 16. WHEN a sample is rejected or sent to review, THE Feed screen SHALL show the reason in plain words.
 17. WHEN a meal is rejected as too soon or over the daily limit, THE Feed screen SHALL show the companion's name and the wait, for example "Hangori is full. Next meal in 2h 10m."
+17a. WHEN a meal is rejected as too soon, THE Feed screen SHALL also cite the rule with the receipt's own numbers, before the wait: "This receipt is only 30 min after your last meal, and meals need 3 hours between them."
 18. THE family-order sample SHALL award the same XP as the cheapest sample.
 
 ### Deals and savings
-19. THE Deals screen SHALL list deals from the adapter and open link-outs labelled "Open in your food app".
+19. THE Deals screen SHALL list deals from the adapter, each with a button labelled "Open in your food app".
+19a. WHEN the user taps that button, THE app SHALL open an in-app sheet that says what the full app would do with the deal's code ("In the full app this opens your food app with code <CODE> ready. This demo uses made-up restaurants."), with a Close button, and SHALL NOT leave the app.
+19b. THE deals fixture SHALL NOT expire any deal before the end of judging (Jan 29, 2027); every dated deal ends in March or April 2027, in both its terms text and its expiresAtMs.
 20. THE UI SHALL contain no third-party brand names or logos.
 21. THE Savings screen SHALL show the total saved on counted meals that used a deal.
 22. Savings SHALL never change XP.
@@ -54,6 +57,12 @@ Rules of the product live in `.kiro/steering/hangori-rules.md`. This spec does n
 
 ### Documentation
 27. THE README SHALL give setup steps, screenshots, the 60-second script, what is real and what is mocked, and how specs, steering and hooks were used.
+
+### Judge fixes
+28. THE Feed screen SHALL show each sample receipt's purchase time on its card ("Bought 8 hours ago", "Bought 50 min ago"), and a plain label when a receipt has no readable time.
+29. WHEN a meal is counted, THE result card SHALL show the companion's eat animation next to the XP.
+30. WHEN the user taps "Meet your <stage>" in the evolution popup, THE app SHALL close it and show the Companion screen.
+31. THE den SHALL draw each companion's sprite in a box of about 96px.
 
 ## Edge cases
 

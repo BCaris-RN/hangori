@@ -1,9 +1,18 @@
+import { useState } from "react";
+import type { Deal, Restaurant } from "@/contracts/index";
 import { useProfile } from "@/app/ProfileProvider";
 import { LINK_OUT_LABEL, dollars } from "@/app/deals";
+import Sheet from "@/ui/Sheet";
 import "./DealsScreen.css";
+
+interface OpenDeal {
+  deal: Deal;
+  restaurant: Restaurant;
+}
 
 export default function DealsScreen() {
   const { deals } = useProfile();
+  const [open, setOpen] = useState<OpenDeal | null>(null);
 
   return (
     <div className="screen" data-testid="screen-deals">
@@ -36,9 +45,14 @@ export default function DealsScreen() {
                         )}
                       </p>
                       <p className="deal__terms">{deal.terms}</p>
-                      <a className="btn btn--small" href={deal.linkOutUrl} target="_blank" rel="noopener noreferrer">
+                      <button
+                        type="button"
+                        className="btn btn--small"
+                        onClick={() => setOpen({ deal, restaurant })}
+                        data-testid={`open-${deal.id}`}
+                      >
                         {LINK_OUT_LABEL}
-                      </a>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -49,8 +63,21 @@ export default function DealsScreen() {
       )}
 
       <p className="fineprint">
-        Demo data only. Link-outs open a placeholder page, and Hangori never asks for a food-app login.
+        Demo data only. The button opens a note here instead of leaving the app, and Hangori never asks for a food-app
+        login.
       </p>
+
+      {open && (
+        <Sheet title={LINK_OUT_LABEL} onClose={() => setOpen(null)} testId="food-app-sheet">
+          <p className="sheet__deal">
+            {open.restaurant.name} · {open.deal.title}
+          </p>
+          <p className="sheet__text" data-testid="food-app-sheet-text">
+            In the full app this opens your food app with {open.deal.code ? `code ${open.deal.code}` : "this deal"}{" "}
+            ready. This demo uses made-up restaurants.
+          </p>
+        </Sheet>
+      )}
     </div>
   );
 }
