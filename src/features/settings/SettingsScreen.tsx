@@ -1,10 +1,25 @@
 import { useState } from "react";
 import { defaultMealRules } from "@/contracts/index";
 import { useProfile } from "@/app/ProfileProvider";
+import { useDeviceSettings, type DeviceSettings } from "@/app/deviceSettings";
+import { HAPTIC_SUPPORTED } from "@/juice/haptics";
 import "./SettingsScreen.css";
+
+const SKIN_OPTIONS: { value: DeviceSettings["skin"]; label: string }[] = [
+  { value: "comic", label: "Comic" },
+  { value: "spooky", label: "Spooky" },
+  { value: "daylight", label: "Daylight" },
+];
+
+const SKY_OPTIONS: { value: DeviceSettings["sky"]; label: string }[] = [
+  { value: "auto", label: "Auto" },
+  { value: "day", label: "Day" },
+  { value: "night", label: "Night" },
+];
 
 export default function SettingsScreen() {
   const profile = useProfile();
+  const [device, updateDevice] = useDeviceSettings();
   const [confirmReset, setConfirmReset] = useState(false);
   const rules = defaultMealRules;
 
@@ -48,6 +63,38 @@ export default function SettingsScreen() {
         <h2 id="look-title" className="section-title">
           Look
         </h2>
+        <fieldset className="choice-group">
+          <legend>Skin</legend>
+          {SKIN_OPTIONS.map((o) => (
+            <label key={o.value} className="choice">
+              <input
+                type="radio"
+                name="skin"
+                value={o.value}
+                checked={device.skin === o.value}
+                onChange={() => updateDevice({ skin: o.value })}
+                data-testid={`skin-${o.value}`}
+              />
+              <span>{o.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <fieldset className="choice-group">
+          <legend>Sky</legend>
+          {SKY_OPTIONS.map((o) => (
+            <label key={o.value} className="choice">
+              <input
+                type="radio"
+                name="sky"
+                value={o.value}
+                checked={device.sky === o.value}
+                onChange={() => updateDevice({ sky: o.value })}
+                data-testid={`sky-${o.value}`}
+              />
+              <span>{o.label}</span>
+            </label>
+          ))}
+        </fieldset>
         <label className="switch">
           <input
             type="checkbox"
@@ -58,6 +105,69 @@ export default function SettingsScreen() {
           <span>Halloween forms 🎃</span>
         </label>
         <p className="fineprint">A purple glow and a floating jack-o'-lantern.</p>
+      </section>
+
+      <section className="panel" aria-labelledby="feel-title">
+        <h2 id="feel-title" className="section-title">
+          Sound &amp; feel
+        </h2>
+        <label className="switch">
+          <input
+            type="checkbox"
+            checked={device.soundOn}
+            onChange={(e) => updateDevice({ soundOn: e.target.checked })}
+            data-testid="sound-toggle"
+          />
+          <span>Sound effects</span>
+        </label>
+        <label className="choice">
+          <span>Sound volume</span>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={device.soundVolume}
+            onChange={(e) => updateDevice({ soundVolume: Number(e.target.value) })}
+            aria-label="Sound volume"
+            data-testid="sound-volume"
+          />
+        </label>
+        <label className="switch">
+          <input
+            type="checkbox"
+            checked={device.musicOn}
+            onChange={(e) => updateDevice({ musicOn: e.target.checked })}
+            data-testid="music-toggle"
+          />
+          <span>Music</span>
+        </label>
+        <label className="choice">
+          <span>Music volume</span>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={device.musicVolume}
+            onChange={(e) => updateDevice({ musicVolume: Number(e.target.value) })}
+            aria-label="Music volume"
+            data-testid="music-volume"
+          />
+        </label>
+        {HAPTIC_SUPPORTED ? (
+          <label className="switch">
+            <input
+              type="checkbox"
+              checked={device.hapticsOn}
+              onChange={(e) => updateDevice({ hapticsOn: e.target.checked })}
+              data-testid="haptics-toggle"
+            />
+            <span>Haptics (vibration)</span>
+          </label>
+        ) : (
+          <p data-testid="haptics-unsupported">Haptics: Not supported on this device</p>
+        )}
       </section>
 
       <section className="panel" aria-labelledby="rules-title">
