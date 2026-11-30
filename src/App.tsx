@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Splash from "./juice/Splash";
 import Sky from "./juice/SkyBackdrop";
+import CalloutHost from "./juice/CalloutHost";
 import { getAudioContext, isAudioUnlocked, playSfx, unlockAudio } from "./juice/sfx";
 import { setMusicVolume, startMusic, stopMusic } from "./juice/music";
 import { vibrate } from "./juice/haptics";
@@ -110,6 +111,7 @@ export default function App() {
         />
       )}
       <Sky />
+      <CalloutHost />
       <ProfileProvider>
         <div className="app">
           <main className="app-content">

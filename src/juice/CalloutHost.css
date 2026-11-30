@@ -1,0 +1,88 @@
+/* Comic callouts. Fixed, never catch taps, sit in the overlay tier. */
+.callouts {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+}
+
+.callout {
+  position: fixed;
+  pointer-events: none;
+  color: var(--ink);
+  border: 3px solid var(--edge);
+  text-align: center;
+}
+
+.callout--bubble {
+  top: 18%;
+  left: 50%;
+  max-width: min(80vw, 320px);
+  padding: 10px 16px;
+  background: var(--panel);
+  border-radius: 20px;
+  font-family: var(--font-body);
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 4px 4px 0 var(--edge);
+  transform: translateX(-50%);
+  animation: callout-pop 0.25s ease-out;
+}
+
+/* Speech bubble tail. */
+.callout--bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 16px;
+  height: 16px;
+  background: var(--panel);
+  border-right: 3px solid var(--edge);
+  border-bottom: 3px solid var(--edge);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.callout--burst {
+  top: 34%;
+  left: 50%;
+  padding: 10px 22px;
+  background: var(--orange);
+  border-radius: 6px;
+  font-family: var(--font-head);
+  font-size: 2.25rem;
+  letter-spacing: 0.04em;
+  box-shadow: 5px 5px 0 var(--edge);
+  transform: translateX(-50%) rotate(-6deg);
+  animation: callout-slam 0.3s ease-out;
+}
+
+@keyframes callout-pop {
+  from {
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes callout-slam {
+  from {
+    transform: translateX(-50%) rotate(-6deg) scale(1.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) rotate(-6deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: same callouts, no animated movement. */
+@media (prefers-reduced-motion: reduce) {
+  .callout--bubble,
+  .callout--burst {
+    animation: none;
+  }
+}
