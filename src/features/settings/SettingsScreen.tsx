@@ -60,6 +60,22 @@ export default function SettingsScreen() {
         <p className="fineprint">A purple glow and a floating jack-o'-lantern.</p>
       </section>
 
+      <section className="panel" aria-labelledby="scan-title">
+        <h2 id="scan-title" className="section-title">
+          Receipt scanning
+        </h2>
+        <label className="switch">
+          <input
+            type="checkbox"
+            checked={profile.scanEnabled}
+            onChange={(e) => void profile.setScanEnabled(e.target.checked)}
+            data-testid="scan-toggle"
+          />
+          <span>Experimental: scan a real receipt</span>
+        </label>
+        <p className="fineprint">Reads a receipt photo on this device. The photo is never saved or sent anywhere.</p>
+      </section>
+
       <section className="panel" aria-labelledby="rules-title">
         <h2 id="rules-title" className="section-title">
           Meal rules in play

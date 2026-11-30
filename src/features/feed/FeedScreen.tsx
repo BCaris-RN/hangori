@@ -6,6 +6,7 @@ import { levelForXp } from "@/domain/companions/stages";
 import { formatAgo, formatGap, formatWait } from "@/domain/meals/time";
 import { SAMPLE_RECEIPTS, type SampleReceipt } from "@/app/demo/samples";
 import { useProfile, type FeedOutcome } from "@/app/ProfileProvider";
+import ScanPanel from "@/features/receipt-scan/ScanPanel";
 import EvolutionOverlay from "@/ui/EvolutionOverlay";
 import Sprite from "@/ui/Sprite";
 import XpBar from "@/ui/XpBar";
@@ -127,13 +128,17 @@ export default function FeedScreen() {
     if (shown) window.scrollTo({ top: 0, behavior: "auto" });
   }, [shown]);
 
+  /** Shows a finished feed outcome. Shared by sample taps and scans. */
+  function present(outcome: FeedOutcome) {
+    setShown({ outcome, at: Date.now() });
+    if (outcome.evolved) setEvolution(outcome);
+  }
+
   async function tap(sampleId: string) {
     setBusy(true);
     setError(null);
     try {
-      const outcome = await profile.feed(sampleId);
-      setShown({ outcome, at: Date.now() });
-      if (outcome.evolved) setEvolution(outcome);
+      present(await profile.feed(sampleId));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
@@ -227,6 +232,8 @@ export default function FeedScreen() {
             </section>
           )}
 
+          {profile.scanEnabled && <ScanPanel onOutcome={present} disabled={busy} />}
+
           <section aria-labelledby="meals-title">
             <h2 id="meals-title" className="section-title">
               Feed {name}
@@ -243,11 +250,6 @@ export default function FeedScreen() {
             </h2>
             <ul className="samples">{SAMPLE_RECEIPTS.filter((s) => s.group === "gaming").map(card)}</ul>
           </section>
-
-          <p className="fineprint">
-            Camera scanning is not wired in this build. The reading spike passed (17 of 20 receipts, on the device), so
-            it is next.
-          </p>
         </>
       )}
 

@@ -2,6 +2,7 @@ import type { CompanionState, CountedMeal, ReceiptExtraction } from "@/contracts
 import { dealsFeed } from "@/fixtures/index";
 import { buildFingerprint } from "@/domain/meals/fingerprint";
 import type { LedgerSnapshot } from "@/domain/meals/ledger";
+import { DEFAULT_SCAN_ENABLED } from "@/domain/meals/store";
 import { HOUR_MS } from "@/domain/meals/time";
 
 /**
@@ -64,6 +65,6 @@ export function buildDemoSeed(nowMs: number): LedgerSnapshot {
   return {
     meals,
     companions: SEED_COMPANIONS.map((c) => ({ ...c, halloween: true })),
-    meta: { activeId: "brisket", halloween: true, demo: true, sampleEpochMs: nowMs },
+    meta: { activeId: "brisket", halloween: true, demo: true, sampleEpochMs: nowMs, scanEnabled: DEFAULT_SCAN_ENABLED },
   };
 }

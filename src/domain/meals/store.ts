@@ -10,10 +10,15 @@ export interface ProfileMeta {
   demo: boolean;
   /** Anchor for sample receipt purchase times, so a repeated tap is a true duplicate. */
   sampleEpochMs: number | null;
+  /** Show the receipt scan control on the Feed screen. */
+  scanEnabled: boolean;
 }
 
+/** Task 6.2: golden test passed (17/20 every field correct), so scanning is on by default. */
+export const DEFAULT_SCAN_ENABLED = true;
+
 export function defaultMeta(): ProfileMeta {
-  return { activeId: null, halloween: true, demo: false, sampleEpochMs: null };
+  return { activeId: null, halloween: true, demo: false, sampleEpochMs: null, scanEnabled: DEFAULT_SCAN_ENABLED };
 }
 
 export interface LedgerSnapshot {
@@ -108,8 +113,9 @@ export function createIdbStore(dbName = "hangori"): LedgerStore {
       tx.objectStore("companions").getAll(),
       tx.objectStore("meta").get(META_KEY),
     ]);
-    const { key: _key, ...meta } = metaRow ?? { key: META_KEY, ...defaultMeta() };
-    return { meals, companions, meta };
+    const { key: _key, ...stored } = metaRow ?? { key: META_KEY, ...defaultMeta() };
+    // Rows written before a field existed lack it, so fill from the defaults.
+    return { meals, companions, meta: { ...defaultMeta(), ...stored } };
   }
 
   return {
