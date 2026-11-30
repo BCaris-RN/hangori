@@ -99,9 +99,20 @@ html[data-skin="comic"] {
   --savings-bg: linear-gradient(to bottom, #d8f5cf, #ffffff);
   --savings-shadow: 3px 3px 0 #ffffff;
 
+  /* Sky (see juice/Sky.tsx). Day and night stay light enough for dark ink. */
+  --sky-day-top: #fff6e4;
+  --sky-day-bottom: #ffe9c2;
+  --sky-night-top: #c3ccf5;
+  --sky-night-bottom: #aebbf0;
+  --sky-sun: #ffd21f;
+  --sky-sun-edge: #1a1a1a;
+  --sky-moon: #fff8d8;
+  --sky-moon-dark: #6a74b8;
+  --sky-moon-edge: #1a1a1a;
+  --sky-star: #ffffff;
   /* Halftone dots over the cream background. */
-  --body-bg: radial-gradient(circle, rgba(26, 26, 26, 0.13) 1.3px, transparent 1.7px);
-  --body-bg-size: 10px 10px;
+  --sky-pattern: radial-gradient(circle, rgba(26, 26, 26, 0.13) 1.3px, transparent 1.7px);
+  --sky-pattern-size: 10px 10px;
   --overlay-fx: none;
 }
 
@@ -165,17 +176,19 @@ html[data-skin="spooky"] {
   --savings-bg: linear-gradient(to bottom, #1d3a22, #241240);
   --savings-shadow: 3px 3px 0 #0b3a12, 0 0 18px rgba(125, 255, 106, 0.55);
 
-  /* Night sky: moon and stars. The Sky component (group 7) takes this over. */
-  --body-bg:
-    radial-gradient(circle at 88% 7%, #ffeab0 0 16px, rgba(255, 234, 176, 0.28) 17px 34px, transparent 35px),
-    radial-gradient(1.5px 1.5px at 12% 14%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 30% 6%, #ffe9c8, transparent),
-    radial-gradient(1.5px 1.5px at 52% 18%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 70% 10%, #d8c8ff, transparent),
-    radial-gradient(1.5px 1.5px at 22% 38%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 78% 44%, #ffe9c8, transparent),
-    linear-gradient(to bottom, #1b0f33 0%, #110820 60%, #0b0416 100%);
-  --body-bg-size: auto;
+  /* Sky: the night values are the original gradient. Day is a lighter dusky purple. */
+  --sky-day-top: #473385;
+  --sky-day-bottom: #2f2160;
+  --sky-night-top: #1b0f33;
+  --sky-night-bottom: #0b0416;
+  --sky-sun: #ffe9a8;
+  --sky-sun-edge: #ffd28a;
+  --sky-moon: #ffeab0;
+  --sky-moon-dark: #2a1a4a;
+  --sky-moon-edge: #ffeab0;
+  --sky-star: #ffffff;
+  --sky-pattern: none;
+  --sky-pattern-size: auto;
   /* Scanlines and a soft vignette. */
   --overlay-fx:
     repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.16) 2px 3px),
@@ -242,8 +255,18 @@ html[data-skin="daylight"] {
   --savings-bg: linear-gradient(to bottom, #d8f0cc, #fffaf0);
   --savings-shadow: 3px 3px 0 #ffffff;
 
-  --body-bg: linear-gradient(to bottom, #fbf3e3 0%, #f6ecd9 60%, #efe0c4 100%);
-  --body-bg-size: auto;
+  --sky-day-top: #fbf3e3;
+  --sky-day-bottom: #efe0c4;
+  --sky-night-top: #d4cdf0;
+  --sky-night-bottom: #bfb4e6;
+  --sky-sun: #ffd98a;
+  --sky-sun-edge: #a14400;
+  --sky-moon: #fffaf0;
+  --sky-moon-dark: #8a7fc0;
+  --sky-moon-edge: #6d2fb8;
+  --sky-star: #ffffff;
+  --sky-pattern: none;
+  --sky-pattern-size: auto;
   --overlay-fx: none;
 }
 
@@ -266,12 +289,7 @@ body {
   -webkit-font-smoothing: none;
 }
 
-/* Background per Skin: halftone (Comic), night sky (Spooky), parchment (Daylight). */
-body {
-  background-image: var(--body-bg);
-  background-size: var(--body-bg-size);
-  background-attachment: fixed;
-}
+/* The background itself is drawn by the Sky component (juice/Sky.tsx) from the --sky-* tokens. */
 
 /* Scanlines and vignette over the whole screen (Spooky only; none in other Skins). */
 body::after {
