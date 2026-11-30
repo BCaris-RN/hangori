@@ -1,14 +1,119 @@
 /*
- * Hangori theme: spooky retro.
- * Dark purple night, pumpkin orange, bone-white type, pixel-notched panels,
- * scanlines. No fonts or images to download, so it works offline.
+ * Hangori theme: three Skins driven by tokens.
+ * The Skin is chosen by the data-skin attribute on <html> (comic, spooky, daylight).
+ * The bare :root block equals Comic, so the page is Comic even before data-skin
+ * is set (no flash of the wrong look). index.html sets data-skin before first paint.
+ *
+ * Token naming: --orange-glow and --green are the accent colors used for TEXT and
+ * edges. Fills use the --btn-*, --primary-*, --chip-* and --xp-* tokens.
  */
+
+/* Self-hosted fonts (SIL OFL, see public/fonts/*-OFL.txt). No CDN. */
+@font-face {
+  font-family: "Bangers";
+  src: url("/fonts/Bangers-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Comic Neue";
+  src: url("/fonts/ComicNeue-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Comic Neue";
+  src: url("/fonts/ComicNeue-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --nav-height: 64px;
+  --font: "Courier New", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* Comic (default) */
+:root,
+html[data-skin="comic"] {
+  color-scheme: light;
+  --bg: #fff6e4;
+  --bg-2: #ffe9c2;
+  --panel: #ffffff;
+  --panel-2: #ffe27a;
+  --edge: #1a1a1a;
+  --edge-soft: #1a1a1a;
+  --ink: #1a1a1a;
+  --muted: #4a4036;
+  --orange: #ff7a1a;
+  --orange-glow: #a83e00;
+  --green: #0a6a22;
+  --pink: #c2185b;
+  --purple: #5b21b6;
+  --danger: #b3001b;
+  --focus: #1038c8;
+
+  --font-head: "Bangers", var(--font);
+  --font-body: "Comic Neue", var(--font);
+  --base-size: 16px;
+  --head-weight: normal;
+
+  --edge-w: 4px;
+  --panel-drop: 6px 8px 0 0 #1a1a1a;
+  --panel-tilt: -0.6deg;
+
+  --btn-bg: #ffd21f;
+  --btn-hover: #ffe266;
+  --btn-ink: #1a1a1a;
+  --btn-edge: #1a1a1a;
+  --primary-bg: #ff7a1a;
+  --primary-hover: #ff9440;
+  --primary-ink: #1a1a1a;
+  --primary-edge-hi: #1a1a1a;
+  --primary-edge-lo: #1a1a1a;
+  --chip-orange-bg: #ff7a1a;
+  --chip-orange-ink: #1a1a1a;
+  --chip-orange-edge: #1a1a1a;
+  --chip-green-bg: #7ddc6a;
+  --chip-green-ink: #0b2a0e;
+  --chip-green-edge: #1a1a1a;
+
+  --xp-track: #ffffff;
+  --xp-fill-a: #ff7a1a;
+  --xp-fill-b: #ff9a2e;
+  --xp-glow: none;
+  --xp-ink: #1a1a1a;
+  --xp-outline: #ffffff;
+
+  --h1-color: #1a1a1a;
+  --h1-shadow: 3px 3px 0 #ff7a1a;
+  --section-glow: none;
+  --scrim: rgba(26, 26, 26, 0.86);
+  --scrim-sheet: rgba(26, 26, 26, 0.7);
+
+  --savings-bg: linear-gradient(to bottom, #d8f5cf, #ffffff);
+  --savings-shadow: 3px 3px 0 #ffffff;
+
+  /* Halftone dots over the cream background. */
+  --body-bg: radial-gradient(circle, rgba(26, 26, 26, 0.13) 1.3px, transparent 1.7px);
+  --body-bg-size: 10px 10px;
+  --overlay-fx: none;
+}
+
+/* Spooky: the original night look. */
+html[data-skin="spooky"] {
+  color-scheme: dark;
   --bg: #110820;
   --bg-2: #1b0f33;
   --panel: #241240;
   --panel-2: #2e1852;
   --edge: #4a2a82;
+  --edge-soft: #33205c;
   --ink: #f4ead7;
   --muted: #b3a5cf;
   --orange: #ff7a1a;
@@ -17,8 +122,129 @@
   --pink: #ff5a9a;
   --purple: #b25cff;
   --danger: #ff5d7a;
-  --nav-height: 64px;
-  --font: "Courier New", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --focus: #7dff6a;
+
+  --font-head: var(--font);
+  --font-body: var(--font);
+  --base-size: 15px;
+  --head-weight: bold;
+
+  --edge-w: 3px;
+  --panel-drop: 0 8px 0 0 rgba(0, 0, 0, 0.35);
+  --panel-tilt: 0deg;
+
+  --btn-bg: #2e1852;
+  --btn-hover: #3b2170;
+  --btn-ink: #f4ead7;
+  --btn-edge: #b25cff;
+  --primary-bg: #ffa31a;
+  --primary-hover: #ffbd4d;
+  --primary-ink: #1b0f33;
+  --primary-edge-hi: #ffd28a;
+  --primary-edge-lo: #b34a00;
+  --chip-orange-bg: #ffa31a;
+  --chip-orange-ink: #1b0f33;
+  --chip-orange-edge: #ffd28a;
+  --chip-green-bg: #7dff6a;
+  --chip-green-ink: #07250a;
+  --chip-green-edge: #c5ffbc;
+
+  --xp-track: #0d0620;
+  --xp-fill-a: #ff7a1a;
+  --xp-fill-b: #ffa31a;
+  --xp-glow: 0 0 12px rgba(255, 122, 26, 0.7);
+  --xp-ink: #ffffff;
+  --xp-outline: #000000;
+
+  --h1-color: #ffa31a;
+  --h1-shadow: 2px 2px 0 #6b1d8f, 0 0 14px rgba(255, 122, 26, 0.65);
+  --section-glow: 0 0 8px rgba(125, 255, 106, 0.45);
+  --scrim: rgba(8, 3, 18, 0.93);
+  --scrim-sheet: rgba(8, 3, 18, 0.82);
+
+  --savings-bg: linear-gradient(to bottom, #1d3a22, #241240);
+  --savings-shadow: 3px 3px 0 #0b3a12, 0 0 18px rgba(125, 255, 106, 0.55);
+
+  /* Night sky: moon and stars. The Sky component (group 7) takes this over. */
+  --body-bg:
+    radial-gradient(circle at 88% 7%, #ffeab0 0 16px, rgba(255, 234, 176, 0.28) 17px 34px, transparent 35px),
+    radial-gradient(1.5px 1.5px at 12% 14%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 30% 6%, #ffe9c8, transparent),
+    radial-gradient(1.5px 1.5px at 52% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 70% 10%, #d8c8ff, transparent),
+    radial-gradient(1.5px 1.5px at 22% 38%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 44%, #ffe9c8, transparent),
+    linear-gradient(to bottom, #1b0f33 0%, #110820 60%, #0b0416 100%);
+  --body-bg-size: auto;
+  /* Scanlines and a soft vignette. */
+  --overlay-fx:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.16) 2px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* Daylight: light parchment, Spooky's purple and orange accents. */
+html[data-skin="daylight"] {
+  color-scheme: light;
+  --bg: #f6ecd9;
+  --bg-2: #eadcbf;
+  --panel: #fffaf0;
+  --panel-2: #f0e2c4;
+  --edge: #8a5fd0;
+  --edge-soft: #c9b48a;
+  --ink: #2a2015;
+  --muted: #5c4b3b;
+  --orange: #ff7a1a;
+  --orange-glow: #9a3f00;
+  --green: #14672a;
+  --pink: #b0306a;
+  --purple: #6d2fb8;
+  --danger: #b0203f;
+  --focus: #5a22a8;
+
+  --font-head: var(--font);
+  --font-body: var(--font);
+  --base-size: 15px;
+  --head-weight: bold;
+
+  --edge-w: 3px;
+  --panel-drop: 0 8px 0 0 rgba(42, 32, 21, 0.18);
+  --panel-tilt: 0deg;
+
+  --btn-bg: #f0e2c4;
+  --btn-hover: #e6d3ae;
+  --btn-ink: #2a2015;
+  --btn-edge: #6d2fb8;
+  --primary-bg: #ff9a2e;
+  --primary-hover: #ffad54;
+  --primary-ink: #2a2015;
+  --primary-edge-hi: #ffc98a;
+  --primary-edge-lo: #a14400;
+  --chip-orange-bg: #ff9a2e;
+  --chip-orange-ink: #2a2015;
+  --chip-orange-edge: #a14400;
+  --chip-green-bg: #8fe07a;
+  --chip-green-ink: #0b2a0e;
+  --chip-green-edge: #14672a;
+
+  --xp-track: #eadcbf;
+  --xp-fill-a: #ff7a1a;
+  --xp-fill-b: #ff9a2e;
+  --xp-glow: none;
+  --xp-ink: #2a2015;
+  --xp-outline: #fffaf0;
+
+  --h1-color: #6d2fb8;
+  --h1-shadow: 2px 2px 0 #ff9a2e;
+  --section-glow: none;
+  --scrim: rgba(42, 32, 21, 0.8);
+  --scrim-sheet: rgba(42, 32, 21, 0.65);
+
+  --savings-bg: linear-gradient(to bottom, #d8f0cc, #fffaf0);
+  --savings-shadow: 3px 3px 0 #ffffff;
+
+  --body-bg: linear-gradient(to bottom, #fbf3e3 0%, #f6ecd9 60%, #efe0c4 100%);
+  --body-bg-size: auto;
+  --overlay-fx: none;
 }
 
 *,
@@ -34,36 +260,27 @@ body {
   min-height: 100%;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font);
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: var(--base-size);
   line-height: 1.45;
   -webkit-font-smoothing: none;
 }
 
-/* Night sky: a moon and a few stars, fixed behind everything. */
+/* Background per Skin: halftone (Comic), night sky (Spooky), parchment (Daylight). */
 body {
-  background-image:
-    radial-gradient(circle at 88% 7%, #ffeab0 0 16px, rgba(255, 234, 176, 0.28) 17px 34px, transparent 35px),
-    radial-gradient(1.5px 1.5px at 12% 14%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 30% 6%, #ffe9c8, transparent),
-    radial-gradient(1.5px 1.5px at 52% 18%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 70% 10%, #d8c8ff, transparent),
-    radial-gradient(1.5px 1.5px at 22% 38%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 78% 44%, #ffe9c8, transparent),
-    linear-gradient(to bottom, #1b0f33 0%, #110820 60%, #0b0416 100%);
+  background-image: var(--body-bg);
+  background-size: var(--body-bg-size);
   background-attachment: fixed;
 }
 
-/* Scanlines and a soft vignette over the whole screen. */
+/* Scanlines and vignette over the whole screen (Spooky only; none in other Skins). */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1000;
-  background:
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.16) 2px 3px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+  background: var(--overlay-fx);
 }
 
 #root {
@@ -71,18 +288,18 @@ body::after {
 }
 
 h1 {
+  font-family: var(--font-head);
   font-size: 26px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--orange-glow);
-  text-shadow:
-    2px 2px 0 #6b1d8f,
-    0 0 14px rgba(255, 122, 26, 0.65);
+  color: var(--h1-color);
+  text-shadow: var(--h1-shadow);
   margin-bottom: 8px;
 }
 
 h2,
 h3 {
+  font-family: var(--font-head);
   letter-spacing: 0.04em;
 }
 
@@ -110,8 +327,9 @@ a {
   font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
+  font-family: var(--font-head);
   color: var(--green);
-  text-shadow: 0 0 8px rgba(125, 255, 106, 0.45);
+  text-shadow: var(--section-glow);
   margin-bottom: 8px;
 }
 
@@ -124,16 +342,27 @@ a {
   background: var(--panel);
   color: var(--ink);
   box-shadow:
-    0 -3px 0 0 var(--edge-color),
-    0 3px 0 0 var(--edge-color),
-    -3px 0 0 0 var(--edge-color),
-    3px 0 0 0 var(--edge-color),
-    0 8px 0 0 rgba(0, 0, 0, 0.35);
+    0 calc(var(--edge-w) * -1) 0 0 var(--edge-color),
+    0 var(--edge-w) 0 0 var(--edge-color),
+    calc(var(--edge-w) * -1) 0 0 0 var(--edge-color),
+    var(--edge-w) 0 0 0 var(--edge-color),
+    var(--panel-drop);
+  transform: rotate(var(--panel-tilt));
+}
+
+/* Slightly tilted cards (Comic): alternate the lean. Animated cards stay level. */
+.panel:nth-child(even) {
+  transform: rotate(calc(var(--panel-tilt) * -1));
+}
+
+.overlay__card,
+.sheet__card {
+  --panel-tilt: 0deg;
 }
 
 .panel--soft {
   background: var(--bg-2);
-  --edge-color: #33205c;
+  --edge-color: var(--edge-soft);
 }
 
 .panel--warn {
@@ -151,16 +380,16 @@ a {
 }
 
 .chip--orange {
-  color: #1b0f33;
-  background: var(--orange-glow);
-  border-color: #ffd28a;
+  color: var(--chip-orange-ink);
+  background: var(--chip-orange-bg);
+  border-color: var(--chip-orange-edge);
   font-weight: bold;
 }
 
 .chip--green {
-  color: #07250a;
-  background: var(--green);
-  border-color: #c5ffbc;
+  color: var(--chip-green-ink);
+  background: var(--chip-green-bg);
+  border-color: var(--chip-green-edge);
   font-weight: bold;
 }
 
@@ -179,24 +408,25 @@ a {
   min-height: 44px;
   padding: 10px 16px;
   font: inherit;
-  font-weight: bold;
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--ink);
-  background: var(--panel-2);
+  color: var(--btn-ink);
+  background: var(--btn-bg);
   border: 0;
   cursor: pointer;
   box-shadow:
-    0 -3px 0 0 var(--purple),
-    0 3px 0 0 var(--purple),
-    -3px 0 0 0 var(--purple),
-    3px 0 0 0 var(--purple);
+    0 calc(var(--edge-w) * -1) 0 0 var(--btn-edge),
+    0 var(--edge-w) 0 0 var(--btn-edge),
+    calc(var(--edge-w) * -1) 0 0 0 var(--btn-edge),
+    var(--edge-w) 0 0 0 var(--btn-edge);
   margin: 3px;
 }
 
 .btn:hover:not(:disabled) {
-  background: #3b2170;
+  background: var(--btn-hover);
 }
 
 .btn:active:not(:disabled) {
@@ -213,30 +443,30 @@ a {
 .den__slot:focus-visible,
 .sample:focus-visible,
 .bottom-nav__item:focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
 .btn--primary {
-  color: #1b0f33;
-  background: var(--orange-glow);
+  color: var(--primary-ink);
+  background: var(--primary-bg);
   box-shadow:
-    0 -3px 0 0 #ffd28a,
-    0 3px 0 0 #b34a00,
-    -3px 0 0 0 #ffd28a,
-    3px 0 0 0 #b34a00;
+    0 calc(var(--edge-w) * -1) 0 0 var(--primary-edge-hi),
+    0 var(--edge-w) 0 0 var(--primary-edge-lo),
+    calc(var(--edge-w) * -1) 0 0 0 var(--primary-edge-hi),
+    var(--edge-w) 0 0 0 var(--primary-edge-lo);
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: #ffbd4d;
+  background: var(--primary-hover);
 }
 
 .btn--danger {
   box-shadow:
-    0 -3px 0 0 var(--danger),
-    0 3px 0 0 var(--danger),
-    -3px 0 0 0 var(--danger),
-    3px 0 0 0 var(--danger);
+    0 calc(var(--edge-w) * -1) 0 0 var(--danger),
+    0 var(--edge-w) 0 0 var(--danger),
+    calc(var(--edge-w) * -1) 0 0 0 var(--danger),
+    var(--edge-w) 0 0 0 var(--danger);
 }
 
 .btn--small {
@@ -249,15 +479,15 @@ a {
 .xpbar {
   position: relative;
   height: 24px;
-  background: #0d0620;
+  background: var(--xp-track);
   border: 3px solid var(--edge);
   overflow: hidden;
 }
 
 .xpbar__fill {
   height: 100%;
-  background: repeating-linear-gradient(135deg, var(--orange) 0 6px, var(--orange-glow) 6px 12px);
-  box-shadow: 0 0 12px rgba(255, 122, 26, 0.7);
+  background: repeating-linear-gradient(135deg, var(--xp-fill-a) 0 6px, var(--xp-fill-b) 6px 12px);
+  box-shadow: var(--xp-glow);
   transition: width 0.7s steps(10, end);
 }
 
@@ -270,8 +500,12 @@ a {
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 0.06em;
-  color: #fff;
-  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+  color: var(--xp-ink);
+  text-shadow:
+    1px 1px 0 var(--xp-outline),
+    -1px -1px 0 var(--xp-outline),
+    1px -1px 0 var(--xp-outline),
+    -1px 1px 0 var(--xp-outline);
 }
 
 /* Sprites */
@@ -385,7 +619,7 @@ a {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(8, 3, 18, 0.93);
+  background: var(--scrim);
 }
 
 .overlay__card {
@@ -439,7 +673,7 @@ a {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(8, 3, 18, 0.82);
+  background: var(--scrim-sheet);
 }
 
 .sheet__card {
@@ -493,6 +727,11 @@ a {
   width: 24px;
   height: 24px;
   accent-color: var(--orange);
+}
+
+.switch input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

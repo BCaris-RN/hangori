@@ -1,0 +1,344 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create Device_Settings module": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358435
+      },
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059364069
+      },
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059389389
+      }
+    ],
+    "1.2 Create skin helper and pre-paint bootstrap": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358479
+      },
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059409107
+      },
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059442101
+      }
+    ],
+    "1.3 Convert `src/ui/theme.css` to Tokens with three Skin blocks": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358540
+      },
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059442174
+      },
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059638477
+      }
+    ],
+    "1.4 Self-host fonts and precache them": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358573
+      },
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059638569
+      },
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059693478
+      }
+    ],
+    "1.5 Closing: lint, typecheck, commit, push for group 1": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358608
+      },
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059708738
+      }
+    ],
+    "2.1 Build the Splash and wire it into App": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358639
+      }
+    ],
+    "2.2 Set Comic background in `index.html` and the manifest": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358675
+      }
+    ],
+    "2.3 Add `?nosplash` to existing e2e specs": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358733
+      }
+    ],
+    "2.4 Closing: lint, typecheck, commit, push for group 2": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358767
+      }
+    ],
+    "3.1 Create the Sfx_Module": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358803
+      }
+    ],
+    "3.2 Wire sounds into the UI": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358840
+      }
+    ],
+    "3.3 Closing: lint, typecheck, commit, push for group 3": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358872
+      }
+    ],
+    "4.1 Create the Haptics_Module": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358910
+      }
+    ],
+    "4.2 Wire haptics into the UI": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059358971
+      }
+    ],
+    "4.3 Closing: lint, typecheck, commit, push for group 4": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359005
+      }
+    ],
+    "5.1 Create the Music_Player": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359041
+      }
+    ],
+    "5.2 Wire music into App": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359074
+      }
+    ],
+    "5.3 Closing: lint, typecheck, commit, push for group 5": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359109
+      }
+    ],
+    "6.1 Extend the \"Look\" section": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359142
+      }
+    ],
+    "6.2 Add the \"Sound & feel\" section": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359176
+      }
+    ],
+    "6.3 Closing: lint, typecheck, commit, push for group 6": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359210
+      }
+    ],
+    "7.1 Create the pure moon-phase and sky-blend functions": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359275
+      }
+    ],
+    "7.2 Create the Sky component and wire it into App": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359308
+      }
+    ],
+    "7.3 Closing: lint, typecheck, commit, push for group 7": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359342
+      }
+    ],
+    "8.1 Create the callout host and hook": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359376
+      }
+    ],
+    "8.2 Mount the host and fire events": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359410
+      }
+    ],
+    "8.3 Closing: lint, typecheck, commit, push for group 8": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359446
+      }
+    ],
+    "9.1 Moon-phase unit tests": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359485
+      }
+    ],
+    "9.2 Device-settings unit tests": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359522
+      }
+    ],
+    "9.3 Property tests with fast-check (at least 100 runs each)": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359563
+      }
+    ],
+    "9.4 Sfx and haptics unit tests": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359623
+      }
+    ],
+    "9.5 Accessibility tests with `@axe-core/playwright`": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359659
+      }
+    ],
+    "9.6 End-to-end tests": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359700
+      }
+    ],
+    "9.7 Confirm acceptance tests are untouched": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359737
+      }
+    ],
+    "9.8 Closing: lint, typecheck, commit, push for group 9": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359775
+      }
+    ],
+    "10.1 Update the screenshots spec": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359810
+      }
+    ],
+    "10.2 Update the README": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359849
+      }
+    ],
+    "10.3 Closing: lint, typecheck, commit, push for group 10": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359885
+      }
+    ],
+    "11.1 Run `npm run verify` once": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359923
+      }
+    ],
+    "11.2 Run `npm run build` once": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059359959
+      }
+    ],
+    "11.3 Run `npm run e2e` once": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059360000
+      }
+    ],
+    "11.4 Push and report": [
+      {
+        "executionId": "da74707d-9f64-466f-b11c-08cb8f6bfe1f",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796059360084
+      }
+    ]
+  }
+}

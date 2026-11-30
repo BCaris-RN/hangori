@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1a1a2e" />
+    <script>
+      /* Pre-paint skin: sets data-skin and theme-color from saved settings before first paint.
+         Keep the colors in sync with SKIN_BACKGROUND in src/juice/skin.ts. */
+      (function () {
+        try {
+          var bg = { comic: "#fff6e4", spooky: "#110820", daylight: "#f6ecd9" };
+          var s = JSON.parse(localStorage.getItem("hangori:device-settings:v1") || "null");
+          var k = s && typeof s.skin === "string" && bg.hasOwnProperty(s.skin) ? s.skin : "comic";
+          document.documentElement.setAttribute("data-skin", k);
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", bg[k]);
+        } catch (e) {
+          document.documentElement.setAttribute("data-skin", "comic");
+        }
+      })();
+    </script>
     <title>Hangori</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
