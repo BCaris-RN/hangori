@@ -8,6 +8,7 @@ import { SAMPLE_RECEIPTS, type SampleReceipt } from "@/app/demo/samples";
 import { useProfile, type FeedOutcome } from "@/app/ProfileProvider";
 import { useDeviceSettings } from "@/app/deviceSettings";
 import { playSfx } from "@/juice/sfx";
+import { vibrate } from "@/juice/haptics";
 import EvolutionOverlay from "@/ui/EvolutionOverlay";
 import Sprite from "@/ui/Sprite";
 import XpBar from "@/ui/XpBar";
@@ -142,9 +143,13 @@ export default function FeedScreen() {
         // Evolve is the bigger fanfare, so it replaces levelup when both apply.
         const follow = outcome.evolved ? "evolve" : outcome.leveledUp ? "levelup" : null;
         if (follow) setTimeout(() => playSfx(follow, device), 250);
+        vibrate("eat", device);
+        if (outcome.evolved || outcome.leveledUp) setTimeout(() => vibrate("levelup", device), 250);
       } else {
         // too_soon, daily_limit, duplicate, other rejections and review all buzz.
         playSfx("buzz", device);
+        const code = outcome.decision.reasonCode;
+        if (code === "too_soon" || code === "daily_limit") vibrate("cantEat", device);
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");

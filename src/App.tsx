@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Splash from "./juice/Splash";
 import { playSfx, unlockAudio } from "./juice/sfx";
+import { vibrate } from "./juice/haptics";
 import { useDeviceSettings } from "./app/deviceSettings";
 import { ProfileProvider } from "./app/ProfileProvider";
 import BottomNav from "./ui/BottomNav";
@@ -28,6 +29,7 @@ export default function App() {
       const el = target.closest("button, [role='button'], .btn");
       if (!el || (el as HTMLButtonElement).disabled || el.getAttribute("aria-disabled") === "true") return;
       playSfx("tap", deviceRef.current);
+      vibrate("tap", deviceRef.current);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
