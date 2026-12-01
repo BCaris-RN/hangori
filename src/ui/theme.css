@@ -281,10 +281,15 @@ html[data-skin="daylight"] {
   padding: 0;
 }
 
+/* html keeps the Skin's base color (fallback behind the Sky). body must stay transparent:
+   a body background paints above the Sky's z-index -1 layer and hides it. */
+html {
+  background-color: var(--bg);
+}
+
 html,
 body {
   min-height: 100%;
-  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--base-size);

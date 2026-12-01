@@ -75,7 +75,7 @@ export default function Sky() {
           <span key={i} className="sky__star" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.4}s` }} />
         ))}
       </div>
-      <svg className="sky__body sky__sun" style={{ opacity: 1 - night }} viewBox="-30 -30 60 60" focusable="false">
+      <svg className="sky__body sky__sun" style={{ opacity: 1 - night }} viewBox="-30 -30 60 60" focusable="false" data-testid="sky-sun">
         <g className="sky__rays">
           {Array.from({ length: 8 }, (_, i) => (
             <line key={i} x1="0" y1="-20" x2="0" y2="-27" transform={`rotate(${i * 45})`} />
