@@ -10,6 +10,7 @@ import { useDeviceSettings } from "@/app/deviceSettings";
 import { playSfx } from "@/juice/sfx";
 import { vibrate } from "@/juice/haptics";
 import { useCallout } from "@/juice/useCallout";
+import ScanPanel from "@/features/receipt-scan/ScanPanel";
 import EvolutionOverlay from "@/ui/EvolutionOverlay";
 import Sprite from "@/ui/Sprite";
 import XpBar from "@/ui/XpBar";
@@ -133,36 +134,40 @@ export default function FeedScreen() {
     if (shown) window.scrollTo({ top: 0, behavior: "auto" });
   }, [shown]);
 
+  /** Shows a finished feed outcome. Shared by sample taps and scans. */
+  function present(outcome: FeedOutcome) {
+    setShown({ outcome, at: Date.now() });
+    if (outcome.evolved) setEvolution(outcome);
+    if (outcome.decision.outcome === "counted") {
+      playSfx("chomp", device);
+      // Evolve is the bigger fanfare, so it replaces levelup when both apply.
+      const follow = outcome.evolved ? "evolve" : outcome.leveledUp ? "levelup" : null;
+      if (follow) setTimeout(() => playSfx(follow, device), 250);
+      vibrate("eat", device);
+      if (outcome.evolved || outcome.leveledUp) setTimeout(() => vibrate("levelup", device), 250);
+      // The host shows one bubble and one burst, so the bigger event replaces "meal".
+      callout.fire("meal");
+      const followEvent = outcome.evolved ? "evolve" : outcome.leveledUp ? "levelup" : null;
+      if (followEvent) setTimeout(() => callout.fire(followEvent), 250);
+    } else {
+      // too_soon, daily_limit, duplicate, other rejections and review all buzz.
+      playSfx("buzz", device);
+      const code = outcome.decision.reasonCode;
+      if (code === "too_soon" || code === "daily_limit") {
+        vibrate("cantEat", device);
+        callout.fire("cantEat");
+      } else if (code === "duplicate") {
+        callout.fire("duplicate");
+      }
+      // Other rejections and review have no Companion_Event, so no callout (Req 8.1, 8.2).
+    }
+  }
+
   async function tap(sampleId: string) {
     setBusy(true);
     setError(null);
     try {
-      const outcome = await profile.feed(sampleId);
-      setShown({ outcome, at: Date.now() });
-      if (outcome.evolved) setEvolution(outcome);
-      if (outcome.decision.outcome === "counted") {
-        playSfx("chomp", device);
-        // Evolve is the bigger fanfare, so it replaces levelup when both apply.
-        const follow = outcome.evolved ? "evolve" : outcome.leveledUp ? "levelup" : null;
-        if (follow) setTimeout(() => playSfx(follow, device), 250);
-        vibrate("eat", device);
-        if (outcome.evolved || outcome.leveledUp) setTimeout(() => vibrate("levelup", device), 250);
-        // The host shows one bubble and one burst, so the bigger event replaces "meal".
-        callout.fire("meal");
-        const followEvent = outcome.evolved ? "evolve" : outcome.leveledUp ? "levelup" : null;
-        if (followEvent) setTimeout(() => callout.fire(followEvent), 250);
-      } else {
-        // too_soon, daily_limit, duplicate, other rejections and review all buzz.
-        playSfx("buzz", device);
-        const code = outcome.decision.reasonCode;
-        if (code === "too_soon" || code === "daily_limit") {
-          vibrate("cantEat", device);
-          callout.fire("cantEat");
-        } else if (code === "duplicate") {
-          callout.fire("duplicate");
-        }
-        // Other rejections and review have no Companion_Event, so no callout (Req 8.1, 8.2).
-      }
+      present(await profile.feed(sampleId));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
@@ -256,6 +261,8 @@ export default function FeedScreen() {
             </section>
           )}
 
+          {profile.scanEnabled && <ScanPanel onOutcome={present} disabled={busy} />}
+
           <section aria-labelledby="meals-title">
             <h2 id="meals-title" className="section-title">
               Feed {name}
@@ -272,11 +279,6 @@ export default function FeedScreen() {
             </h2>
             <ul className="samples">{SAMPLE_RECEIPTS.filter((s) => s.group === "gaming").map(card)}</ul>
           </section>
-
-          <p className="fineprint">
-            Camera scanning is not wired in this build. The reading spike passed (17 of 20 receipts, on the device), so
-            it is next.
-          </p>
         </>
       )}
 

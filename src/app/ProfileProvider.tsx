@@ -5,9 +5,11 @@ import {
   type CompanionState,
   type CountedMeal,
   type DealsFeed,
+  type ReceiptExtraction,
 } from "@/contracts/index";
 import { createMealLedger, type LedgerSnapshot, type MealLedger, type SubmitResult } from "@/domain/meals/ledger";
 import { nearestMeal, type NearestMeal } from "@/domain/meals/gap";
+import { DEFAULT_SCAN_ENABLED } from "@/domain/meals/store";
 import { HOUR_MS } from "@/domain/meals/time";
 import { findDeal, mockDealsAdapter, type DealsAdapter } from "./deals";
 import { buildDemoSeed } from "./demo/seed";
@@ -22,7 +24,8 @@ function appLedger(): MealLedger {
 }
 
 export interface FeedOutcome extends SubmitResult {
-  sampleId: string;
+  /** The sample receipt that was fed, or null for a scanned receipt. */
+  sampleId: string | null;
   /** The counted meal closest in time to this receipt, for explaining a "too soon" result. */
   nearest: NearestMeal | null;
 }
@@ -35,6 +38,8 @@ export interface Profile {
   active: CompanionState | null;
   halloween: boolean;
   demo: boolean;
+  /** Whether the receipt scan control is shown on the Feed screen. */
+  scanEnabled: boolean;
   /** Anchor for the sample receipts' purchase times, or null until the profile has loaded. */
   sampleEpochMs: number | null;
   meals: CountedMeal[];
@@ -45,8 +50,11 @@ export interface Profile {
   adopt(id: CompanionId): Promise<void>;
   setActive(id: CompanionId): Promise<void>;
   setHalloween(on: boolean): Promise<void>;
+  setScanEnabled(on: boolean): Promise<void>;
   /** Submits a sample receipt for the active companion. */
   feed(sampleId: string): Promise<FeedOutcome>;
+  /** Submits an extracted receipt (sample or scan) for the active companion. */
+  feedExtraction(extraction: ReceiptExtraction): Promise<FeedOutcome>;
   loadDemoDen(): Promise<void>;
   reset(): Promise<void>;
 }
@@ -64,6 +72,7 @@ function derive(snapshot: LedgerSnapshot) {
     active: activeId ? (companions[activeId] ?? null) : null,
     halloween: snapshot.meta.halloween,
     demo: snapshot.meta.demo,
+    scanEnabled: snapshot.meta.scanEnabled ?? DEFAULT_SCAN_ENABLED,
     sampleEpochMs: snapshot.meta.sampleEpochMs,
     meals,
     totalXp: meals.reduce((sum, m) => sum + m.xpAwarded, 0),
@@ -129,12 +138,29 @@ export function ProfileProvider({ children, ledger: injected, dealsAdapter = moc
       active: null,
       halloween: true,
       demo: false,
+      scanEnabled: DEFAULT_SCAN_ENABLED,
       sampleEpochMs: null,
       meals: [],
       totalXp: 0,
       totalSavedCents: 0,
       dealMeals: 0,
     };
+    async function feedExtraction(extraction: ReceiptExtraction): Promise<FeedOutcome> {
+      const snapshot = await ledger.snapshot();
+      const { activeId } = snapshot.meta;
+      if (!activeId) throw new Error("Pick a companion first");
+      const nowMs = Date.now();
+      // Read before submitting: a receipt that does not count leaves the meals unchanged.
+      const nearest =
+        extraction.purchasedAtMs === null ? null : nearestMeal(extraction.purchasedAtMs, snapshot.meals);
+      const deal = deals ? findDeal(deals, extraction.dealId) : undefined;
+      const result = await ledger.submit(extraction, nowMs, {
+        companionId: activeId,
+        savedCents: deal?.estimatedSavingsCents ?? null,
+      });
+      await refresh();
+      return { ...result, sampleId: null, nearest };
+    }
     return {
       ...base,
       ready: data !== null,
@@ -152,27 +178,26 @@ export function ProfileProvider({ children, ledger: injected, dealsAdapter = moc
         await ledger.setHalloween(on);
         await refresh();
       },
+      async setScanEnabled(on) {
+        // The ledger has no meta setter for this field (ledger.ts is off-limits), so
+        // write the whole snapshot back with the one field changed.
+        const snapshot = await ledger.snapshot();
+        await ledger.replaceAll({ ...snapshot, meta: { ...snapshot.meta, scanEnabled: on } });
+        await refresh();
+      },
       async feed(sampleId) {
         const sample = findSample(sampleId);
         if (!sample) throw new Error(`Unknown sample receipt "${sampleId}"`);
-        const snapshot = await ledger.snapshot();
-        const { activeId, sampleEpochMs } = snapshot.meta;
-        if (!activeId) throw new Error("Pick a companion first");
-        const nowMs = Date.now();
-        const extraction = sample.build(sampleEpochMs ?? nowMs);
-        // Read before submitting: a receipt that does not count leaves the meals unchanged.
-        const nearest =
-          extraction.purchasedAtMs === null ? null : nearestMeal(extraction.purchasedAtMs, snapshot.meals);
-        const deal = deals ? findDeal(deals, extraction.dealId) : undefined;
-        const result = await ledger.submit(extraction, nowMs, {
-          companionId: activeId,
-          savedCents: deal?.estimatedSavingsCents ?? null,
-        });
-        await refresh();
-        return { ...result, sampleId, nearest };
+        const { sampleEpochMs } = (await ledger.snapshot()).meta;
+        const extraction = sample.build(sampleEpochMs ?? Date.now());
+        const outcome = await feedExtraction(extraction);
+        return { ...outcome, sampleId };
       },
+      feedExtraction,
       async loadDemoDen() {
-        await ledger.replaceAll(buildDemoSeed(Date.now()));
+        const seed = buildDemoSeed(Date.now());
+        const current = await ledger.snapshot();
+        await ledger.replaceAll({ ...seed, meta: { ...seed.meta, scanEnabled: current.meta.scanEnabled } });
         await refresh();
       },
       async reset() {

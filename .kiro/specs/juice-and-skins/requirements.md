@@ -96,7 +96,7 @@ Grounding in the current repo:
 #### Acceptance Criteria
 
 1. THE Music_Player SHALL synthesize an original looping chiptune in a minor key with a step sequencer of two melodic voices and simple percussion, and SHALL load no audio file.
-2. THE Music_Player SHALL be off by default.
+2. THE Music_Player SHALL be on by default.
 3. WHEN the music setting is turned on and the audio context is unlocked, THE Music_Player SHALL start the loop and repeat it without a gap that the user can hear.
 4. WHEN the music setting is turned off, THE Music_Player SHALL stop all scheduled notes.
 5. THE Music_Player SHALL scale its output by the saved music volume, separately from the sound effects volume.
@@ -109,7 +109,7 @@ Grounding in the current repo:
 #### Acceptance Criteria
 
 1. THE Settings_Screen SHALL show a "Look" section containing the Skin choice (Comic, Spooky, Daylight; default Comic), the Sky choice (Auto, Day, Night; default Auto), and the existing Halloween forms toggle.
-2. THE Settings_Screen SHALL show a "Sound & feel" section containing: sound effects on or off (default on), sound effects volume (default 60%), music on or off (default off), music volume, and Haptics on or off (default on).
+2. THE Settings_Screen SHALL show a "Sound & feel" section containing: sound effects on or off (default on), sound effects volume (default 60%), music on or off (default on), music volume, and Haptics on or off (default on).
 3. WHEN the user changes a setting, THE App SHALL apply the change immediately and save it to Device_Settings.
 4. WHEN the App loads, THE App SHALL restore every saved setting from Device_Settings.
 5. THE App SHALL store Device_Settings in `localStorage` only, and SHALL write nothing to the ledger, to `ProfileMeta`, or to IndexedDB for these settings.

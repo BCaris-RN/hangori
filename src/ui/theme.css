@@ -89,6 +89,7 @@ html[data-skin="comic"] {
   --xp-glow: none;
   --xp-ink: #1a1a1a;
   --xp-outline: #ffffff;
+  --xp-label-bg: transparent;
 
   --h1-color: #1a1a1a;
   --h1-shadow: 3px 3px 0 #ff7a1a;
@@ -166,6 +167,7 @@ html[data-skin="spooky"] {
   --xp-glow: 0 0 12px rgba(255, 122, 26, 0.7);
   --xp-ink: #ffffff;
   --xp-outline: #000000;
+  --xp-label-bg: #0d0620;
 
   --h1-color: #ffa31a;
   --h1-shadow: 2px 2px 0 #6b1d8f, 0 0 14px rgba(255, 122, 26, 0.65);
@@ -245,6 +247,7 @@ html[data-skin="daylight"] {
   --xp-glow: none;
   --xp-ink: #2a2015;
   --xp-outline: #fffaf0;
+  --xp-label-bg: transparent;
 
   --h1-color: #6d2fb8;
   --h1-shadow: 2px 2px 0 #ff9a2e;
@@ -511,10 +514,13 @@ a {
 
 .xpbar__label {
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  line-height: 1;
+  padding: 2px 6px;
+  background: var(--xp-label-bg);
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 0.06em;

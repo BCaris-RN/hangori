@@ -1,0 +1,468 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add the `tesseract.js` package": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797502
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009803208
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009825652
+      }
+    ],
+    "1.2 Serve OCR assets same-origin, exclude them from precache, and cache them at runtime": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797568
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009845369
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009904438
+      }
+    ],
+    "2.1 Create the `ReceiptExtractor` interface, `ExtractorError`, and `SampleExtractor`": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797603
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009845445
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009904549
+      }
+    ],
+    "2.2 Port the field parsers from the spike": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797638
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009845504
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009905264
+      }
+    ],
+    "2.3 Write unit tests for `SampleExtractor` and the parsers": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797700
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009924443
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009986276
+      }
+    ],
+    "3.1 Implement image decode and deskew helpers": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797736
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009924988
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009986227
+      }
+    ],
+    "3.2 Implement `TesseractExtractor`": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797769
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009995029
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010071277
+      }
+    ],
+    "3.3 Write unit tests for `TesseractExtractor` error and confidence paths": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797804
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010086282
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010133432
+      }
+    ],
+    "4.1 Add the `scanEnabled` setting and the Settings toggle": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797841
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009845908
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009905587
+      }
+    ],
+    "4.2 Add `ProfileProvider.feedExtraction`": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797878
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009925452
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009986157
+      }
+    ],
+    "4.3 Write tests for `feedExtraction` and the toggle": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797911
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009995474
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010071177
+      }
+    ],
+    "5.1 Implement the `useReceiptScan` state machine": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797948
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010086776
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010133930
+      }
+    ],
+    "5.2 Build the `ScanPanel` component": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009797984
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010150324
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010189139
+      }
+    ],
+    "5.3 Wire `ScanPanel` into `FeedScreen`": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798035
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010189531
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010240400
+      }
+    ],
+    "5.4 Write component tests for the scan flow": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798159
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010253966
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010349914
+      }
+    ],
+    "6.1 Write the golden test": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798192
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010254279
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010350027
+      }
+    ],
+    "6.2 Run the golden test, with the circuit breaker": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798226
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010366212
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010422735
+      }
+    ],
+    "7.1 Add a new acceptance test file for scan rules": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798260
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010436405
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010481698
+      }
+    ],
+    "7.2 Add the Playwright scan spec": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798294
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010436834
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010482106
+      }
+    ],
+    "8.1 Regenerate screenshots": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798327
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010498517
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010539322
+      }
+    ],
+    "8.2 Run `npm run verify`": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798360
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010553355
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010583405
+      }
+    ],
+    "8.3 Build": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798394
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010596940
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010621328
+      }
+    ],
+    "8.4 Run e2e once": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798451
+      },
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010634962
+      }
+    ],
+    "8.5 Update the README": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798490
+      }
+    ],
+    "8.6 Write the session log": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798526
+      }
+    ],
+    "8.7 Commit on branch `slice/receipt-capture`": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798560
+      }
+    ],
+    "8.8 Push the branch, no merge": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009798593
+      }
+    ],
+    "1. Dependency and OCR asset setup": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009904486
+      }
+    ],
+    "2. Extractor interface, sample adapter, and field parsers": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796009986319
+      }
+    ],
+    "4. Settings toggle and shared submit path": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010071233
+      }
+    ],
+    "3. TesseractExtractor": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010133483
+      }
+    ],
+    "5. Receipt-scan feature UI": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010349980
+      }
+    ],
+    "6. Golden test and circuit breaker": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010422797
+      }
+    ],
+    "7. Acceptance and e2e tests": [
+      {
+        "executionId": "52d3c011-cb1b-4219-8bff-39c657585879",
+        "chatSessionId": "sess_914c6239-4913-49d6-8ff9-82bb1b6edb3b",
+        "timestamp": 1796010482165
+      }
+    ]
+  }
+}
