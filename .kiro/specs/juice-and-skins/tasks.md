@@ -232,7 +232,7 @@ Ten groups, in order: Skins, Splash, Sound effects, Haptics, Music, Settings, Sk
     - Run it as its own command. Fix and rerun up to 3 tries, then report.
     - _Requirements: 1.8, 2.6_
 
-  - [x] 11.3 Run `npm run e2e` once
+  - [ ] 11.3 Run `npm run e2e` once
     - Run it as its own command. Fix and rerun up to 3 tries, then report. Do not edit or skip tests to make them pass.
     - _Requirements: 9.6, 9.7, 9.8_
 
