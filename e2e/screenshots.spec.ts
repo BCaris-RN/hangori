@@ -18,9 +18,20 @@ async function feed(page: Page, sampleId: string) {
   await page.waitForTimeout(900); // let the XP bar finish filling
 }
 
+const SETTINGS_KEY = "hangori:device-settings:v1";
+
+/** Seed device settings before load: no audio, and a pinned sky so the shots are stable. */
+async function seedSettings(page: Page, skin: "comic" | "spooky" | "daylight", sky: "day" | "night") {
+  await page.addInitScript(
+    ([key, value]) => localStorage.setItem(key, value),
+    [SETTINGS_KEY, JSON.stringify({ skin, sky, soundOn: false, musicOn: false })],
+  );
+}
+
 test("README screenshots", async ({ page }) => {
   test.setTimeout(120_000);
 
+  await seedSettings(page, "comic", "night");
   await page.goto("/?nosplash");
   await expect(page.getByTestId("egg-picker")).toBeVisible();
   await shot(page, "01-pick-companion");
@@ -76,3 +87,27 @@ test("README screenshots", async ({ page }) => {
   await page.waitForTimeout(900);
   await shot(page, "12-demo-den");
 });
+
+// One Companion shot and one Feed shot (with the scan control) for each of the other two Skins.
+const skinShots = [
+  { skin: "spooky", sky: "night", companion: "14-companion-spooky", feed: "15-feed-spooky" },
+  { skin: "daylight", sky: "day", companion: "16-companion-daylight", feed: "17-feed-daylight" },
+] as const;
+
+for (const { skin, sky, companion, feed: feedName } of skinShots) {
+  test(`README screenshots: ${skin} skin`, async ({ page }) => {
+    test.setTimeout(60_000);
+
+    await seedSettings(page, skin, sky);
+    await page.goto("/?nosplash");
+    await page.getByTestId("pick-hangori").click();
+    await expect(page.getByTestId("companion-home")).toBeVisible({ timeout: 15_000 });
+    await page.waitForTimeout(900);
+    await shot(page, companion);
+
+    await page.getByTestId("nav-feed").click();
+    await expect(page.getByTestId("scan-control")).toBeAttached();
+    await page.waitForTimeout(500);
+    await shot(page, feedName);
+  });
+}
