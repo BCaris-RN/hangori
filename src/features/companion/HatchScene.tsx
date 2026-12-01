@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useDeviceSettings } from "@/app/deviceSettings";
+import { playSfx } from "@/juice/sfx";
 import type { CompanionId } from "@/contracts/index";
 import { COMPANIONS } from "@/domain/companions/roster";
 import Sprite from "@/ui/Sprite";
@@ -13,9 +15,15 @@ export interface HatchSceneProps {
 export default function HatchScene({ id, halloween, onDone }: HatchSceneProps) {
   const [phase, setPhase] = useState<"shake" | "burst" | "born">("shake");
   const info = COMPANIONS[id];
+  const [device] = useDeviceSettings();
+  const deviceRef = useRef(device);
+  deviceRef.current = device;
 
   useEffect(() => {
-    const burst = setTimeout(() => setPhase("burst"), 1300);
+    const burst = setTimeout(() => {
+      setPhase("burst");
+      playSfx("hatch", deviceRef.current);
+    }, 1300);
     const born = setTimeout(() => setPhase("born"), 1600);
     const done = setTimeout(onDone, 3000);
     return () => {

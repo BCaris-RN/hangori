@@ -19,7 +19,7 @@ test.use({ timezoneId: "UTC" });
 test("scans a receipt photo and counts it as a meal", async ({ page }) => {
   await page.clock.setFixedTime(new Date(NOW));
 
-  await page.goto("/");
+  await page.goto("/?nosplash");
   await page.getByTestId("pick-hangori").click();
   await expect(page.getByTestId("companion-home")).toBeVisible({ timeout: 10_000 });
   await page.getByTestId("nav-feed").click();

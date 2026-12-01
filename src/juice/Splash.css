@@ -1,0 +1,31 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.splash__logo {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 44px;
+  letter-spacing: 0.12em;
+  color: var(--orange-glow, var(--ink));
+}
+
+.splash__hint {
+  margin: 0;
+  font-size: 16px;
+}
+
+.splash__start {
+  min-width: 160px;
+}

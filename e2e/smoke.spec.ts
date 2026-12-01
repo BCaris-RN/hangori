@@ -10,7 +10,7 @@ const screens = [
 
 for (const { route, heading } of screens) {
   test(`${heading} screen loads`, async ({ page }) => {
-    await page.goto(route);
+    await page.goto(`${route}?nosplash`);
     await expect(page.getByRole("heading", { name: heading, level: 1 })).toBeVisible();
   });
 }

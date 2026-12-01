@@ -1,0 +1,101 @@
+/* Background sky. Decorative, behind all content, never catches taps. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.sky__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.sky__day {
+  background: linear-gradient(to bottom, var(--sky-day-top), var(--sky-day-bottom));
+}
+
+.sky__night {
+  background: linear-gradient(to bottom, var(--sky-night-top), var(--sky-night-bottom));
+}
+
+.sky__pattern {
+  background-image: var(--sky-pattern);
+  background-size: var(--sky-pattern-size);
+}
+
+.sky__star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--sky-star);
+  animation: sky-twinkle 3.2s steps(4, end) infinite;
+}
+
+.sky__body {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 64px;
+  height: 64px;
+}
+
+.sky__sun circle {
+  fill: var(--sky-sun);
+  stroke: var(--sky-sun-edge);
+  stroke-width: 2;
+}
+
+.sky__rays line {
+  stroke: var(--sky-sun-edge);
+  stroke-width: 2.5;
+}
+
+.sky__moon-dark {
+  fill: var(--sky-moon-dark);
+}
+
+.sky__moon-lit {
+  fill: var(--sky-moon);
+}
+
+.sky__moon-edge {
+  fill: none;
+  stroke: var(--sky-moon-edge);
+  stroke-width: 1.5;
+}
+
+.sky__rays {
+  animation: sky-spin 40s steps(40, end) infinite;
+  transform-origin: 0 0;
+}
+
+@keyframes sky-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes sky-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky__star,
+  .sky__rays {
+    animation: none;
+  }
+}
+
+.sky--still .sky__star,
+.sky--still .sky__rays {
+  animation: none;
+}

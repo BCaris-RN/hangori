@@ -6,6 +6,10 @@ import { levelForXp } from "@/domain/companions/stages";
 import { formatAgo, formatGap, formatWait } from "@/domain/meals/time";
 import { SAMPLE_RECEIPTS, type SampleReceipt } from "@/app/demo/samples";
 import { useProfile, type FeedOutcome } from "@/app/ProfileProvider";
+import { useDeviceSettings } from "@/app/deviceSettings";
+import { playSfx } from "@/juice/sfx";
+import { vibrate } from "@/juice/haptics";
+import { useCallout } from "@/juice/useCallout";
 import ScanPanel from "@/features/receipt-scan/ScanPanel";
 import EvolutionOverlay from "@/ui/EvolutionOverlay";
 import Sprite from "@/ui/Sprite";
@@ -114,6 +118,8 @@ export default function FeedScreen() {
   const profile = useProfile();
   const navigate = useNavigate();
   const now = useNow(30_000);
+  const [device] = useDeviceSettings();
+  const callout = useCallout();
   const [shown, setShown] = useState<Shown | null>(null);
   const [evolution, setEvolution] = useState<FeedOutcome | null>(null);
   const [busy, setBusy] = useState(false);
@@ -132,6 +138,29 @@ export default function FeedScreen() {
   function present(outcome: FeedOutcome) {
     setShown({ outcome, at: Date.now() });
     if (outcome.evolved) setEvolution(outcome);
+    if (outcome.decision.outcome === "counted") {
+      playSfx("chomp", device);
+      // Evolve is the bigger fanfare, so it replaces levelup when both apply.
+      const follow = outcome.evolved ? "evolve" : outcome.leveledUp ? "levelup" : null;
+      if (follow) setTimeout(() => playSfx(follow, device), 250);
+      vibrate("eat", device);
+      if (outcome.evolved || outcome.leveledUp) setTimeout(() => vibrate("levelup", device), 250);
+      // The host shows one bubble and one burst, so the bigger event replaces "meal".
+      callout.fire("meal");
+      const followEvent = outcome.evolved ? "evolve" : outcome.leveledUp ? "levelup" : null;
+      if (followEvent) setTimeout(() => callout.fire(followEvent), 250);
+    } else {
+      // too_soon, daily_limit, duplicate, other rejections and review all buzz.
+      playSfx("buzz", device);
+      const code = outcome.decision.reasonCode;
+      if (code === "too_soon" || code === "daily_limit") {
+        vibrate("cantEat", device);
+        callout.fire("cantEat");
+      } else if (code === "duplicate") {
+        callout.fire("duplicate");
+      }
+      // Other rejections and review have no Companion_Event, so no callout (Req 8.1, 8.2).
+    }
   }
 
   async function tap(sampleId: string) {

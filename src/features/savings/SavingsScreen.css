@@ -1,7 +1,7 @@
 .savings-total {
   text-align: center;
   --edge-color: var(--green);
-  background: linear-gradient(to bottom, #1d3a22, var(--panel));
+  background: var(--savings-bg);
 }
 
 .savings-total__label {
@@ -15,9 +15,7 @@
   font-size: 44px;
   font-weight: bold;
   color: var(--green);
-  text-shadow:
-    3px 3px 0 #0b3a12,
-    0 0 18px rgba(125, 255, 106, 0.55);
+  text-shadow: var(--savings-shadow);
 }
 
 .savings-total__meta {

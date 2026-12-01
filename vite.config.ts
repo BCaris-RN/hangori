@@ -36,7 +36,12 @@ function ocrAssets(): Plugin {
         const name = decodeURIComponent((req.url ?? "").split("?")[0].replace(/^\//, ""));
         const path = files.get(name);
         if (!path || !existsSync(path)) return next();
-        res.setHeader("Content-Type", name.endsWith(".wasm") ? "application/wasm" : "application/octet-stream");
+        const type = name.endsWith(".wasm")
+          ? "application/wasm"
+          : name.endsWith(".js")
+            ? "text/javascript"
+            : "application/octet-stream";
+        res.setHeader("Content-Type", type);
         res.end(readFileSync(path));
       });
     },
@@ -62,7 +67,7 @@ export default defineConfig({
       registerType: "autoUpdate",
       strategies: "generateSW",
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,json}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,json,ttf,txt}"],
         globIgnores: ["ocr/**"],
         runtimeCaching: [
           {
@@ -76,8 +81,8 @@ export default defineConfig({
         name: "Hangori",
         short_name: "Hangori",
         description: "Save money on food. Feed your companion.",
-        theme_color: "#1a1a2e",
-        background_color: "#1a1a2e",
+        theme_color: "#fff6e4",
+        background_color: "#fff6e4",
         display: "standalone",
         start_url: "/",
         icons: [
