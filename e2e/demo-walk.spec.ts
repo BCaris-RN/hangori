@@ -112,7 +112,7 @@ test("keeps progress after a reload and still refuses the same receipt", async (
   await feed(page, "burger");
   await expect(page.getByTestId("feed-result")).toHaveAttribute("data-code", "counted");
 
-  await page.reload();
+  await page.goto("/feed?nosplash");
   await expect(page.getByTestId("feed-companion-name")).toContainText("Mochi · Level 2");
   await feed(page, "burger");
   await expect(page.getByTestId("feed-result")).toHaveAttribute("data-code", "duplicate");
@@ -195,7 +195,7 @@ test("opens an in-app note for a deal, not another site, and closes it", async (
   await expect(page.getByTestId("food-app-sheet-text")).toHaveText(
     "In the full app this opens your food app with code FREEFRY ready. This demo uses made-up restaurants.",
   );
-  await expect(page).toHaveURL(/\/deals$/);
+  await expect(page).toHaveURL(/\/deals(\?nosplash)?$/);
   await page.getByTestId("sheet-close").click();
   await expect(page.getByTestId("food-app-sheet")).toHaveCount(0);
 
