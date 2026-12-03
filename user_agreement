@@ -1,0 +1,54 @@
+Hangori Terms of Use
+Effective Dec 1, 2026 · @Mr. B
+The agreement
+These terms are an agreement between you and Brandon Caris (Caris Industries), who makes Hangori, called "we" and "us" here. By using Hangori at hangori.vercel.app, in a browser or installed, you agree to them. If you don't agree, please don't use Hangori.
+The Document explains how Hangori handles your information.
+Who can use Hangori
+You must be 13 or older to use Hangori. If you're under 18, you need a parent or guardian's permission, and they should read these terms with you.
+A hackathon build
+Hangori is a free demo built for the Kiroween 2026 hackathon. Some parts are samples:
+• The deals, restaurants and coupon codes are made up. They aren't real offers, and no restaurant or food app will honor them.
+• Open in your food app shows a note about what the full app would do. It doesn't open another app or place an order.
+• Hangori isn't connected to, sponsored by or endorsed by any restaurant, delivery app or brand.
+Meals, receipts and savings
+Hangori is a game about saving money on food. It isn't financial, nutrition or medical advice.
+• Scan only receipts that are yours to use. Don't scan someone else's receipt to level up.
+• Savings totals are estimates based on the deals you pick. They don't show what you actually paid or saved.
+• The meal rules limit how often your companion eats. They stop people gaming the app; they don't tell you how much to eat.
+• Receipt reading is experimental and can misread a receipt. A meal that should count may not, and we can't adjust XP by hand.
+Your data and progress
+Your companions, meals and settings are stored only on your device. That means:
+• If you clear your browser data, uninstall Hangori, or lose or reset your device, your progress is gone. We can't restore it.
+• Progress doesn't move between devices or browsers.
+• XP, levels and companions have no cash value.
+Acceptable use
+Please don't:
+• Use Hangori to break the law, or scan photos you don't have the right to use.
+• Try to overload, attack or disrupt hangori.vercel.app or its host.
+• Present Hangori's made-up deals as real offers, or use them to trick anyone.
+• Use Hangori's name or art to suggest that we endorse you or your product.
+Open source, art and fonts
+Hangori's source code is public at github.com/BCaris-RN/hangori. The repository, including the companion art, is covered by the license in its LICENSE file, currently the MIT License. Nothing in these terms limits what that license allows.
+• The companions are original pixel art made for Hangori. They aren't based on characters from any game, film or brand.
+• The Bangers and Comic Neue fonts are used under the SIL Open Font License 1.1.
+• Other open-source parts, such as the tesseract.js receipt reader, keep their own licenses.
+Other apps and links
+Hangori may link to other sites, such as GitHub. We don't run them, and their own terms and privacy policies apply when you visit.
+Changes and availability
+Hangori is free. We may change, pause or shut it down at any time, with or without notice.
+You can stop using Hangori whenever you like by uninstalling it and clearing its data. If you break these terms, we may block your access to the site.
+Disclaimers
+Hangori is provided "as is" and "as available", without warranties of any kind, express or implied, as far as the law allows. That includes warranties of merchantability, fitness for a particular purpose and non-infringement.
+We don't promise that Hangori will be free of errors, always available, or able to read every receipt correctly. We don't promise that any deal will save you money.
+Limitation of liability
+As far as the law allows, we aren't liable for indirect, incidental, special, consequential or punitive damages arising from Hangori. That includes lost data, lost progress and lost savings. Our total liability for any claim about Hangori is limited to US$50.
+Some places don't allow these limits, so they may not apply to you. Nothing in these terms takes away rights that the law says can't be waived.
+Governing law and disputes
+These terms are governed by the laws of the State of Hawaii, USA, without regard to its conflict-of-law rules. Any dispute goes to the state or federal courts in Honolulu, Hawaii, unless the law where you live lets you bring it in your local courts.
+Before filing anything, please contact us so we can try to sort it out first.
+Changes to these terms
+We may update these terms. We'll change the date at the top, and big changes will also get a notice in the app. If you keep using Hangori after a change, you accept the new terms.
+The whole agreement
+These terms and the Privacy Policy are the whole agreement between you and us about Hangori. If part of them can't be enforced, the rest still applies. If we don't enforce a term right away, we can still enforce it later.
+Contact
+For questions, open an issue at github.com/BCaris-RN/hangori/issues. Issues are public, so please don't post personal information there.
