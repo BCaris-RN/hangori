@@ -23,7 +23,7 @@ export default function Splash({ onStart }: SplashProps) {
 
   return (
     <div className="splash" data-testid="splash" role="dialog" aria-modal="true" aria-label="Welcome to Hangori">
-      <h1 className="splash__logo">HANGORI</h1>
+      <p className="splash__logo" aria-hidden="true">HANGORI</p>
       <Sprite id="hangori" stage={2} halloween={false} size={192} motion={reduced ? "none" : "idle"} />
       <p className="splash__hint">Tap to start</p>
       <button
