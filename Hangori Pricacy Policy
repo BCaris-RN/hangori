@@ -1,0 +1,62 @@
+Hangori Privacy Policy
+Effective Dec 1, 2026 · @Mr. B
+The short version
+Hangori has no account, no login and no server of its own. What you do in Hangori is saved on your device and stays there.
+• Receipt photos are read on your device, then thrown away. They are never saved or uploaded.
+• Hangori has no analytics, ads, trackers or cookies. We don't sell or share your information.
+• The only thing that leaves your device is the normal request your browser makes to load Hangori from its web host.
+Who we are and what this covers
+Hangori is a free web app made by Brandon Caris (Caris Industries), called "we" and "us" here. It runs at hangori.vercel.app and can be installed to your home screen.
+This policy covers that app, in a browser or installed. It doesn't cover other apps or websites, including any food app a deal mentions.
+Hangori is a hackathon build for Kiroween 2026. The deals in it are made-up samples, not real offers.
+What Hangori keeps on your device
+Hangori saves your progress in your browser's storage on this device. We can't see it, and it doesn't sync anywhere.
+What
+Details
+Where it's stored
+Meals that counted
+Place name, purchase date and time, total, estimated savings, the deal used (if any), XP earned, and when you logged it
+Browser database (IndexedDB)
+Receipt fingerprint
+One line built from the place, purchase minute, total and receipt number, so the same receipt can't count twice
+Browser database (IndexedDB)
+Companions
+Which companions you've hatched, their stage, XP, meal count and Halloween form
+Browser database (IndexedDB)
+Profile choices
+Your active companion, Halloween forms, demo den, and whether receipt scanning is on
+Browser database (IndexedDB)
+Device settings
+Skin, sky, sound and music (on or off, volume), and haptics
+Browser local storage
+App files
+Hangori's code, art, fonts and receipt reader, so it works offline
+Browser cache
+Receipts that don't count, like a duplicate or a hardware store receipt, aren't saved.
+Receipt photos and the camera
+Hangori only uses the camera when you tap Scan a receipt. Your phone opens its camera or photo picker, and Hangori gets the one photo you choose. It can't see your camera at any other time.
+The photo is read on your device by Tesseract, an open-source text reader that comes with Hangori. It reads the receipt's text to find the place, date and time, total and receipt number. The photo is held in memory while it's read, then let go. It is never saved, uploaded or sent anywhere.
+Receipts can show other things, like the last digits of a card. Hangori doesn't keep any of that, only the details in the table above, and only when the meal counts. You can turn scanning off in Settings, Receipt scanning.
+What leaves your device
+Your meals, companions, settings and photos never leave your device. Here is everything that does, and everything that doesn't.
+• Loading the app. When you open Hangori or it checks for an update, your browser asks our web host, Vercel, for the app's files. Like any web host, Vercel receives technical details with each request, such as your IP address, rough location from that address, and browser type. Vercel handles that under its own privacy notice.
+• No tracking. Hangori has no analytics, ads, tracking pixels or social widgets, and it sets no cookies. Its fonts and receipt reader load from Hangori's own site, not from anyone else.
+• No location. The sky follows your device's clock. Hangori never asks where you are.
+• No selling or sharing. We don't sell, rent or share personal information, and we don't use it for ads.
+How long data lasts and how to delete it
+Your data stays on your device until you delete it.
+• Settings, Profile, Reset everything deletes your meals, companions and profile choices. Your look and sound settings stay.
+• To remove everything, uninstall Hangori, or clear site data for hangori.vercel.app in your browser settings.
+Clearing your browser's data also deletes your progress. We can't bring it back, because we never had a copy.
+Children
+Hangori is for people 13 and older. It isn't directed at children under 13, and we don't knowingly collect personal information from anyone.
+If you're a parent and your child under 13 used Hangori, you can delete everything with the steps above. You can also contact us.
+Security
+Your Hangori data is protected by your device's lock and your browser. Anyone who can use your device and browser can open Hangori and see your meals. Hangori is only served over HTTPS, so no one can tamper with the app on its way to you.
+Your choices and rights
+Depending on where you live, you may have the right to see, correct, delete or move your personal information, or to stop its sale.
+With Hangori, you already hold your own data. You can see it in the app and delete it at any time, and we don't sell it or use it for ads. For anything in our web host's request logs, contact us and we'll help, or contact Vercel directly.
+Changes to this policy
+If Hangori changes how it handles data, we'll update this policy and its date before the change goes live. A big change, like adding accounts, a server, analytics or links to real food apps, will also get a notice in the app.
+Contact
+For questions or requests, open an issue at github.com/BCaris-RN/hangori/issues. Issues are public, so please don't post personal information there.
